@@ -159,7 +159,7 @@ if (!doNotTrack) {
             <h1 class="post-title"><a href="https://enjeeneer.io/posts/2022/02/one-hour-rl/">One Hour RL</a></h1>
 
             <p class="post-meta">
-                Feb 25, 2022<span class="sep">·</span>15 min read
+                Feb 25, 2022
             </p>
 
             
@@ -216,12 +216,12 @@ where $\gamma\in[0,1]$ is a discount factor and $T$ is the time of termination (
 <li><code>mdp.step(action)</code> : given an action $A_t$, combine with the current state $S_t$ to produce the next state according to $\mathbb{P}[S_{t+1} | S_t,A_t]$ and a scalar reward according to $\mathbb{P}[R_{t+1} | S_t,A_t,S_{t+1}]$.</li>
 </ul>
 <p>A Gym-compatible class for the student MDP shown above can be found in <code>mdp.py</code> in this repository. Let&rsquo;s import it now and explore what it can do!</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#f92672">from</span> mdp <span style="color:#f92672">import</span> StudentMDP
-mdp <span style="color:#f92672">=</span> StudentMDP()
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#000;font-weight:bold">from</span> <span style="color:#555">mdp</span> <span style="color:#000;font-weight:bold">import</span> StudentMDP
+mdp <span style="color:#000;font-weight:bold">=</span> StudentMDP()
 </code></pre></div><p>Firstly, we&rsquo;ll have a look at the initialisation probabilities and the behaviour of <code>mdp.reset()</code>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">print(mdp<span style="color:#f92672">.</span>initial_probs())
-mdp<span style="color:#f92672">.</span>reset()
-print(mdp<span style="color:#f92672">.</span>state)
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#0086b3">print</span>(mdp<span style="color:#000;font-weight:bold">.</span>initial_probs())
+mdp<span style="color:#000;font-weight:bold">.</span>reset()
+<span style="color:#0086b3">print</span>(mdp<span style="color:#000;font-weight:bold">.</span>state)
 </code></pre></div><pre><code>{'Class 1': 1.0, 'Class 2': 0.0, 'Class 3': 0.0, 'Facebook': 0.0, 'Pub': 0.0, 'Pass': 0.0, 'Asleep': 0.0}
 Class 1
 </code></pre>
@@ -229,72 +229,72 @@ Class 1
 <ul>
 <li>Reminder: the Markov property dictates that transition probabilities depend <em>only</em> on the current state and action.</li>
 </ul>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">print(mdp<span style="color:#f92672">.</span>action_space(mdp<span style="color:#f92672">.</span>state))
-print(mdp<span style="color:#f92672">.</span>transition_probs(mdp<span style="color:#f92672">.</span>state, <span style="color:#e6db74">&#34;Study&#34;</span>))
-print(mdp<span style="color:#f92672">.</span>transition_probs(mdp<span style="color:#f92672">.</span>state, <span style="color:#e6db74">&#34;Go on Facebook&#34;</span>))
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#0086b3">print</span>(mdp<span style="color:#000;font-weight:bold">.</span>action_space(mdp<span style="color:#000;font-weight:bold">.</span>state))
+<span style="color:#0086b3">print</span>(mdp<span style="color:#000;font-weight:bold">.</span>transition_probs(mdp<span style="color:#000;font-weight:bold">.</span>state, <span style="color:#d14">&#34;Study&#34;</span>))
+<span style="color:#0086b3">print</span>(mdp<span style="color:#000;font-weight:bold">.</span>transition_probs(mdp<span style="color:#000;font-weight:bold">.</span>state, <span style="color:#d14">&#34;Go on Facebook&#34;</span>))
 </code></pre></div><pre><code>{'Study', 'Go on Facebook'}
 {'Class 2': 1.0}
 {'Facebook': 1.0}
 </code></pre>
 <p>Calling <code>mdp.step(action)</code> samples and returns the next state $S_{t+1}$, alongside the reward $R_{t+1}$. Let&rsquo;s try calling this method repeatedly. What&rsquo;s happening here?</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">state, reward, _, _ <span style="color:#f92672">=</span> mdp<span style="color:#f92672">.</span>step(<span style="color:#e6db74">&#34;Study&#34;</span>) 
-print(state, reward)
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">state, reward, _, _ <span style="color:#000;font-weight:bold">=</span> mdp<span style="color:#000;font-weight:bold">.</span>step(<span style="color:#d14">&#34;Study&#34;</span>) 
+<span style="color:#0086b3">print</span>(state, reward)
 </code></pre></div><pre><code>Class 2 -2.0
 </code></pre>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">mdp<span style="color:#f92672">.</span>action_space(<span style="color:#e6db74">&#34;Pass&#34;</span>)
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">mdp<span style="color:#000;font-weight:bold">.</span>action_space(<span style="color:#d14">&#34;Pass&#34;</span>)
 </code></pre></div><pre><code>{'Fall asleep'}
 </code></pre>
 <p>So far, we&rsquo;ve only seen <em>deterministic</em> transitions, but having a pint in the pub has a <em>stochastic</em> effect; the state goes to one of the three classes with specified probabilities.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">print(mdp<span style="color:#f92672">.</span>action_space(<span style="color:#e6db74">&#34;Pub&#34;</span>))
-print(mdp<span style="color:#f92672">.</span>transition_probs(<span style="color:#e6db74">&#34;Pub&#34;</span>, <span style="color:#e6db74">&#34;Have a pint&#34;</span>))
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#0086b3">print</span>(mdp<span style="color:#000;font-weight:bold">.</span>action_space(<span style="color:#d14">&#34;Pub&#34;</span>))
+<span style="color:#0086b3">print</span>(mdp<span style="color:#000;font-weight:bold">.</span>transition_probs(<span style="color:#d14">&#34;Pub&#34;</span>, <span style="color:#d14">&#34;Have a pint&#34;</span>))
 </code></pre></div><pre><code>{'Have a pint'}
 {'Class 1': 0.2, 'Class 2': 0.4, 'Class 3': 0.4}
 </code></pre>
 <p>In this state, the behaviour of <code>mdp.step(action)</code> changes between repeated calls, even for a constant action.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">mdp<span style="color:#f92672">.</span>state <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;Pub&#34;</span> <span style="color:#75715e"># Note that we&#39;re resetting the state to Pub each time</span>
-state, reward, _, _ <span style="color:#f92672">=</span> mdp<span style="color:#f92672">.</span>step(<span style="color:#e6db74">&#34;Have a pint&#34;</span>)
-print(state, reward)
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">mdp<span style="color:#000;font-weight:bold">.</span>state <span style="color:#000;font-weight:bold">=</span> <span style="color:#d14">&#34;Pub&#34;</span> <span style="color:#998;font-style:italic"># Note that we&#39;re resetting the state to Pub each time</span>
+state, reward, _, _ <span style="color:#000;font-weight:bold">=</span> mdp<span style="color:#000;font-weight:bold">.</span>step(<span style="color:#d14">&#34;Have a pint&#34;</span>)
+<span style="color:#0086b3">print</span>(state, reward)
 </code></pre></div><pre><code>Class 2 -2.0
 </code></pre>
 <p>This MDP has just one terminal state.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">print(mdp<span style="color:#f92672">.</span>terminal_states())
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#0086b3">print</span>(mdp<span style="color:#000;font-weight:bold">.</span>terminal_states())
 </code></pre></div><pre><code>{'Asleep'}
 </code></pre>
 <p><code>mdp.step(action)</code> also returns a binary <code>done</code> flag, which is set to <code>True</code> if $S_{t+1}$ is a terminal state.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">mdp<span style="color:#f92672">.</span>state <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;Class 2&#34;</span> 
-state, reward, done, _ <span style="color:#f92672">=</span> mdp<span style="color:#f92672">.</span>step(<span style="color:#e6db74">&#34;Fall asleep&#34;</span>)
-print(state, reward, done)
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">mdp<span style="color:#000;font-weight:bold">.</span>state <span style="color:#000;font-weight:bold">=</span> <span style="color:#d14">&#34;Class 2&#34;</span> 
+state, reward, done, _ <span style="color:#000;font-weight:bold">=</span> mdp<span style="color:#000;font-weight:bold">.</span>step(<span style="color:#d14">&#34;Fall asleep&#34;</span>)
+<span style="color:#0086b3">print</span>(state, reward, done)
 
-mdp<span style="color:#f92672">.</span>state <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;Pass&#34;</span> 
-state, reward, done, _ <span style="color:#f92672">=</span> mdp<span style="color:#f92672">.</span>step(<span style="color:#e6db74">&#34;Fall asleep&#34;</span>)
-print(state, reward, done)
+mdp<span style="color:#000;font-weight:bold">.</span>state <span style="color:#000;font-weight:bold">=</span> <span style="color:#d14">&#34;Pass&#34;</span> 
+state, reward, done, _ <span style="color:#000;font-weight:bold">=</span> mdp<span style="color:#000;font-weight:bold">.</span>step(<span style="color:#d14">&#34;Fall asleep&#34;</span>)
+<span style="color:#0086b3">print</span>(state, reward, done)
 </code></pre></div><pre><code>Asleep 0.0 True
 Asleep 0.0 True
 </code></pre>
 <p>Now let&rsquo;s bring an agent into the mix, and give it the exemplar policy shown in the diagram above.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#f92672">from</span> agent <span style="color:#f92672">import</span> Agent
-agent <span style="color:#f92672">=</span> Agent(mdp) 
-agent<span style="color:#f92672">.</span>policy <span style="color:#f92672">=</span> {
-    <span style="color:#e6db74">&#34;Class 1&#34;</span>:  {<span style="color:#e6db74">&#34;Study&#34;</span>: <span style="color:#ae81ff">0.5</span>, <span style="color:#e6db74">&#34;Go on Facebook&#34;</span>: <span style="color:#ae81ff">0.5</span>},
-    <span style="color:#e6db74">&#34;Class 2&#34;</span>:  {<span style="color:#e6db74">&#34;Study&#34;</span>: <span style="color:#ae81ff">0.8</span>, <span style="color:#e6db74">&#34;Fall asleep&#34;</span>: <span style="color:#ae81ff">0.2</span>},
-    <span style="color:#e6db74">&#34;Class 3&#34;</span>:  {<span style="color:#e6db74">&#34;Study&#34;</span>: <span style="color:#ae81ff">0.6</span>, <span style="color:#e6db74">&#34;Go to the pub&#34;</span>: <span style="color:#ae81ff">0.4</span>},
-    <span style="color:#e6db74">&#34;Facebook&#34;</span>: {<span style="color:#e6db74">&#34;Keep scrolling&#34;</span>: <span style="color:#ae81ff">0.9</span>, <span style="color:#e6db74">&#34;Close Facebook&#34;</span>: <span style="color:#ae81ff">0.1</span>},
-    <span style="color:#e6db74">&#34;Pub&#34;</span>:      {<span style="color:#e6db74">&#34;Have a pint&#34;</span>: <span style="color:#ae81ff">1.</span>},
-    <span style="color:#e6db74">&#34;Pass&#34;</span>:     {<span style="color:#e6db74">&#34;Fall asleep&#34;</span>: <span style="color:#ae81ff">1.</span>},
-    <span style="color:#e6db74">&#34;Asleep&#34;</span>:   {<span style="color:#e6db74">&#34;Stay asleep&#34;</span>: <span style="color:#ae81ff">1.</span>}}
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#000;font-weight:bold">from</span> <span style="color:#555">agent</span> <span style="color:#000;font-weight:bold">import</span> Agent
+agent <span style="color:#000;font-weight:bold">=</span> Agent(mdp) 
+agent<span style="color:#000;font-weight:bold">.</span>policy <span style="color:#000;font-weight:bold">=</span> {
+    <span style="color:#d14">&#34;Class 1&#34;</span>:  {<span style="color:#d14">&#34;Study&#34;</span>: <span style="color:#099">0.5</span>, <span style="color:#d14">&#34;Go on Facebook&#34;</span>: <span style="color:#099">0.5</span>},
+    <span style="color:#d14">&#34;Class 2&#34;</span>:  {<span style="color:#d14">&#34;Study&#34;</span>: <span style="color:#099">0.8</span>, <span style="color:#d14">&#34;Fall asleep&#34;</span>: <span style="color:#099">0.2</span>},
+    <span style="color:#d14">&#34;Class 3&#34;</span>:  {<span style="color:#d14">&#34;Study&#34;</span>: <span style="color:#099">0.6</span>, <span style="color:#d14">&#34;Go to the pub&#34;</span>: <span style="color:#099">0.4</span>},
+    <span style="color:#d14">&#34;Facebook&#34;</span>: {<span style="color:#d14">&#34;Keep scrolling&#34;</span>: <span style="color:#099">0.9</span>, <span style="color:#d14">&#34;Close Facebook&#34;</span>: <span style="color:#099">0.1</span>},
+    <span style="color:#d14">&#34;Pub&#34;</span>:      {<span style="color:#d14">&#34;Have a pint&#34;</span>: <span style="color:#099">1.</span>},
+    <span style="color:#d14">&#34;Pass&#34;</span>:     {<span style="color:#d14">&#34;Fall asleep&#34;</span>: <span style="color:#099">1.</span>},
+    <span style="color:#d14">&#34;Asleep&#34;</span>:   {<span style="color:#d14">&#34;Stay asleep&#34;</span>: <span style="color:#099">1.</span>}}
 
 </code></pre></div><p>We can query the policy in a similar way to the MDP&rsquo;s properties, and observe its stochastic behaviour.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">print(agent<span style="color:#f92672">.</span>policy[<span style="color:#e6db74">&#34;Class 1&#34;</span>])
-print([agent<span style="color:#f92672">.</span>act(<span style="color:#e6db74">&#34;Class 1&#34;</span>) <span style="color:#66d9ef">for</span> _ <span style="color:#f92672">in</span> range(<span style="color:#ae81ff">20</span>)])
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#0086b3">print</span>(agent<span style="color:#000;font-weight:bold">.</span>policy[<span style="color:#d14">&#34;Class 1&#34;</span>])
+<span style="color:#0086b3">print</span>([agent<span style="color:#000;font-weight:bold">.</span>act(<span style="color:#d14">&#34;Class 1&#34;</span>) <span style="color:#000;font-weight:bold">for</span> _ <span style="color:#000;font-weight:bold">in</span> <span style="color:#0086b3">range</span>(<span style="color:#099">20</span>)])
 </code></pre></div><pre><code>{'Study': 0.5, 'Go on Facebook': 0.5}
 ['Go on Facebook', 'Study', 'Go on Facebook', 'Study', 'Go on Facebook', 'Study', 'Go on Facebook', 'Study', 'Go on Facebook', 'Study', 'Study', 'Study', 'Go on Facebook', 'Study', 'Study', 'Study', 'Go on Facebook', 'Go on Facebook', 'Go on Facebook', 'Study']
 </code></pre>
 <p>Bringing it all together:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">mdp<span style="color:#f92672">.</span>verbose <span style="color:#f92672">=</span> <span style="color:#66d9ef">True</span>
-state <span style="color:#f92672">=</span> mdp<span style="color:#f92672">.</span>reset()
-done <span style="color:#f92672">=</span> <span style="color:#66d9ef">False</span>
-<span style="color:#66d9ef">while</span> <span style="color:#f92672">not</span> done:
-    state, reward, done, info <span style="color:#f92672">=</span> mdp<span style="color:#f92672">.</span>step(agent<span style="color:#f92672">.</span>act(state))
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">mdp<span style="color:#000;font-weight:bold">.</span>verbose <span style="color:#000;font-weight:bold">=</span> <span style="color:#000;font-weight:bold">True</span>
+state <span style="color:#000;font-weight:bold">=</span> mdp<span style="color:#000;font-weight:bold">.</span>reset()
+done <span style="color:#000;font-weight:bold">=</span> <span style="color:#000;font-weight:bold">False</span>
+<span style="color:#000;font-weight:bold">while</span> <span style="color:#000;font-weight:bold">not</span> done:
+    state, reward, done, info <span style="color:#000;font-weight:bold">=</span> mdp<span style="color:#000;font-weight:bold">.</span>step(agent<span style="color:#000;font-weight:bold">.</span>act(state))
 </code></pre></div><pre><code>=========================== EPISODE   2 ===========================
 | Time  | State    | Action         | Reward | Next state | Done  |
 |-------|----------|----------------|--------|------------|-------|
@@ -328,31 +328,31 @@ $$
 $$</p>
 <p>How did we arrive at these Q value estimates? Here&rsquo;s where the real magic happens.</p>
 <p>The <em>Bellman backup</em> algorithm makes use of this recursive relationship to update the Q value for a state-action pair based on the <em>current estimate of the value for the next state</em>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">GAMMA <span style="color:#f92672">=</span> <span style="color:#ae81ff">0.95</span>  <span style="color:#75715e"># Discount factor</span>
-ALPHA <span style="color:#f92672">=</span> <span style="color:#ae81ff">0.001</span> <span style="color:#75715e"># Learning rate</span>
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">GAMMA <span style="color:#000;font-weight:bold">=</span> <span style="color:#099">0.95</span>  <span style="color:#998;font-style:italic"># Discount factor</span>
+ALPHA <span style="color:#000;font-weight:bold">=</span> <span style="color:#099">0.001</span> <span style="color:#998;font-style:italic"># Learning rate</span>
 
-<span style="color:#66d9ef">def</span> <span style="color:#a6e22e">bellman_backup</span>(agent, state, action, reward, next_state, done):
+<span style="color:#000;font-weight:bold">def</span> <span style="color:#900;font-weight:bold">bellman_backup</span>(agent, state, action, reward, next_state, done):
 
-    Q_next <span style="color:#f92672">=</span> <span style="color:#ae81ff">0.</span> <span style="color:#66d9ef">if</span> done <span style="color:#66d9ef">else</span> agent<span style="color:#f92672">.</span>Q[next_state][agent<span style="color:#f92672">.</span>act(next_state)]
+    Q_next <span style="color:#000;font-weight:bold">=</span> <span style="color:#099">0.</span> <span style="color:#000;font-weight:bold">if</span> done <span style="color:#000;font-weight:bold">else</span> agent<span style="color:#000;font-weight:bold">.</span>Q[next_state][agent<span style="color:#000;font-weight:bold">.</span>act(next_state)]
 
-    agent<span style="color:#f92672">.</span>Q[state][action] <span style="color:#f92672">+=</span> ALPHA <span style="color:#f92672">*</span> ( reward <span style="color:#f92672">+</span> GAMMA <span style="color:#f92672">*</span> Q_next <span style="color:#f92672">-</span> agent<span style="color:#f92672">.</span>Q[state][action])
+    agent<span style="color:#000;font-weight:bold">.</span>Q[state][action] <span style="color:#000;font-weight:bold">+=</span> ALPHA <span style="color:#000;font-weight:bold">*</span> ( reward <span style="color:#000;font-weight:bold">+</span> GAMMA <span style="color:#000;font-weight:bold">*</span> Q_next <span style="color:#000;font-weight:bold">-</span> agent<span style="color:#000;font-weight:bold">.</span>Q[state][action])
 </code></pre></div><p>By sampling episodes in our MDP using the current policy we can collect rewards and update our Q-function accordingly. The algorithm we use to evaluate policies is called policy evaluation, and it uses the Bellman back-up which has two hyperparameters $\gamma$ and $\alpha$. $\gamma$ is the discount factor that</p>
 <p>Import the MDP and define the policy again.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#f92672">from</span> mdp <span style="color:#f92672">import</span> StudentMDP
-<span style="color:#f92672">from</span> agent <span style="color:#f92672">import</span> Agent
-mdp <span style="color:#f92672">=</span> StudentMDP(verbose<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>)
-agent <span style="color:#f92672">=</span> Agent(mdp) 
-agent<span style="color:#f92672">.</span>policy <span style="color:#f92672">=</span> {
-    <span style="color:#e6db74">&#34;Class 1&#34;</span>:  {<span style="color:#e6db74">&#34;Study&#34;</span>: <span style="color:#ae81ff">0.5</span>, <span style="color:#e6db74">&#34;Go on Facebook&#34;</span>: <span style="color:#ae81ff">0.5</span>},
-    <span style="color:#e6db74">&#34;Class 2&#34;</span>:  {<span style="color:#e6db74">&#34;Study&#34;</span>: <span style="color:#ae81ff">0.8</span>, <span style="color:#e6db74">&#34;Fall asleep&#34;</span>: <span style="color:#ae81ff">0.2</span>},
-    <span style="color:#e6db74">&#34;Class 3&#34;</span>:  {<span style="color:#e6db74">&#34;Study&#34;</span>: <span style="color:#ae81ff">0.6</span>, <span style="color:#e6db74">&#34;Go to the pub&#34;</span>: <span style="color:#ae81ff">0.4</span>},
-    <span style="color:#e6db74">&#34;Facebook&#34;</span>: {<span style="color:#e6db74">&#34;Keep scrolling&#34;</span>: <span style="color:#ae81ff">0.9</span>, <span style="color:#e6db74">&#34;Close Facebook&#34;</span>: <span style="color:#ae81ff">0.1</span>},
-    <span style="color:#e6db74">&#34;Pub&#34;</span>:      {<span style="color:#e6db74">&#34;Have a pint&#34;</span>: <span style="color:#ae81ff">1.</span>},
-    <span style="color:#e6db74">&#34;Pass&#34;</span>:     {<span style="color:#e6db74">&#34;Fall asleep&#34;</span>: <span style="color:#ae81ff">1.</span>},
-    <span style="color:#e6db74">&#34;Asleep&#34;</span>:   {<span style="color:#e6db74">&#34;Stay asleep&#34;</span>: <span style="color:#ae81ff">1.</span>}
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#000;font-weight:bold">from</span> <span style="color:#555">mdp</span> <span style="color:#000;font-weight:bold">import</span> StudentMDP
+<span style="color:#000;font-weight:bold">from</span> <span style="color:#555">agent</span> <span style="color:#000;font-weight:bold">import</span> Agent
+mdp <span style="color:#000;font-weight:bold">=</span> StudentMDP(verbose<span style="color:#000;font-weight:bold">=</span><span style="color:#000;font-weight:bold">True</span>)
+agent <span style="color:#000;font-weight:bold">=</span> Agent(mdp) 
+agent<span style="color:#000;font-weight:bold">.</span>policy <span style="color:#000;font-weight:bold">=</span> {
+    <span style="color:#d14">&#34;Class 1&#34;</span>:  {<span style="color:#d14">&#34;Study&#34;</span>: <span style="color:#099">0.5</span>, <span style="color:#d14">&#34;Go on Facebook&#34;</span>: <span style="color:#099">0.5</span>},
+    <span style="color:#d14">&#34;Class 2&#34;</span>:  {<span style="color:#d14">&#34;Study&#34;</span>: <span style="color:#099">0.8</span>, <span style="color:#d14">&#34;Fall asleep&#34;</span>: <span style="color:#099">0.2</span>},
+    <span style="color:#d14">&#34;Class 3&#34;</span>:  {<span style="color:#d14">&#34;Study&#34;</span>: <span style="color:#099">0.6</span>, <span style="color:#d14">&#34;Go to the pub&#34;</span>: <span style="color:#099">0.4</span>},
+    <span style="color:#d14">&#34;Facebook&#34;</span>: {<span style="color:#d14">&#34;Keep scrolling&#34;</span>: <span style="color:#099">0.9</span>, <span style="color:#d14">&#34;Close Facebook&#34;</span>: <span style="color:#099">0.1</span>},
+    <span style="color:#d14">&#34;Pub&#34;</span>:      {<span style="color:#d14">&#34;Have a pint&#34;</span>: <span style="color:#099">1.</span>},
+    <span style="color:#d14">&#34;Pass&#34;</span>:     {<span style="color:#d14">&#34;Fall asleep&#34;</span>: <span style="color:#099">1.</span>},
+    <span style="color:#d14">&#34;Asleep&#34;</span>:   {<span style="color:#d14">&#34;Stay asleep&#34;</span>: <span style="color:#099">1.</span>}
 }
 </code></pre></div><p>Initially, we set all Q values to zero (this is actually arbitrary).</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">agent<span style="color:#f92672">.</span>Q
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">agent<span style="color:#000;font-weight:bold">.</span>Q
 </code></pre></div><pre><code>{'Class 1': {'Study': 0.0, 'Go on Facebook': 0.0},
  'Class 2': {'Study': 0.0, 'Fall asleep': 0.0},
  'Class 3': {'Study': 0.0, 'Go to the pub': 0.0},
@@ -362,22 +362,22 @@ agent<span style="color:#f92672">.</span>policy <span style="color:#f92672">=</s
  'Asleep': {}}
 </code></pre>
 <p>Run a single episode to see what happens.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">state <span style="color:#f92672">=</span> mdp<span style="color:#f92672">.</span>reset()
-done <span style="color:#f92672">=</span> <span style="color:#66d9ef">False</span>
-<span style="color:#66d9ef">while</span> <span style="color:#f92672">not</span> done:
-    action <span style="color:#f92672">=</span> agent<span style="color:#f92672">.</span>act(state)
-    next_state, reward, done, _ <span style="color:#f92672">=</span> mdp<span style="color:#f92672">.</span>step(action)
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">state <span style="color:#000;font-weight:bold">=</span> mdp<span style="color:#000;font-weight:bold">.</span>reset()
+done <span style="color:#000;font-weight:bold">=</span> <span style="color:#000;font-weight:bold">False</span>
+<span style="color:#000;font-weight:bold">while</span> <span style="color:#000;font-weight:bold">not</span> done:
+    action <span style="color:#000;font-weight:bold">=</span> agent<span style="color:#000;font-weight:bold">.</span>act(state)
+    next_state, reward, done, _ <span style="color:#000;font-weight:bold">=</span> mdp<span style="color:#000;font-weight:bold">.</span>step(action)
     
-    print(<span style="color:#e6db74">&#39;Current action value:&#39;</span>, agent<span style="color:#f92672">.</span>Q[state][action])
-    print(<span style="color:#e6db74">&#39;Reward obtained:&#39;</span>, reward)
-    print(<span style="color:#e6db74">&#39;Next action value:&#39;</span>, <span style="color:#ae81ff">0.</span> <span style="color:#66d9ef">if</span> done <span style="color:#66d9ef">else</span> agent<span style="color:#f92672">.</span>Q[next_state][agent<span style="color:#f92672">.</span>act(next_state)])
+    <span style="color:#0086b3">print</span>(<span style="color:#d14">&#39;Current action value:&#39;</span>, agent<span style="color:#000;font-weight:bold">.</span>Q[state][action])
+    <span style="color:#0086b3">print</span>(<span style="color:#d14">&#39;Reward obtained:&#39;</span>, reward)
+    <span style="color:#0086b3">print</span>(<span style="color:#d14">&#39;Next action value:&#39;</span>, <span style="color:#099">0.</span> <span style="color:#000;font-weight:bold">if</span> done <span style="color:#000;font-weight:bold">else</span> agent<span style="color:#000;font-weight:bold">.</span>Q[next_state][agent<span style="color:#000;font-weight:bold">.</span>act(next_state)])
 
     bellman_backup(agent, state, action, reward, next_state, done)
 
-    print(<span style="color:#e6db74">&#39;Updated action value:&#39;</span>, agent<span style="color:#f92672">.</span>Q[state][action])
-    print(<span style="color:#e6db74">&#39;</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">&#39;</span>)
+    <span style="color:#0086b3">print</span>(<span style="color:#d14">&#39;Updated action value:&#39;</span>, agent<span style="color:#000;font-weight:bold">.</span>Q[state][action])
+    <span style="color:#0086b3">print</span>(<span style="color:#d14">&#39;</span><span style="color:#d14">\n</span><span style="color:#d14">&#39;</span>)
 
-    state <span style="color:#f92672">=</span> next_state
+    state <span style="color:#000;font-weight:bold">=</span> next_state
 </code></pre></div><pre><code>=========================== EPISODE  51 ===========================
 | Time  | State    | Action         | Reward | Next state | Done  |
 |-------|----------|----------------|--------|------------|-------|
@@ -409,23 +409,23 @@ Next action value: 0.0
 Updated action value: 0.0
 </code></pre>
 <p>Repeating a bunch of times, we gradually converge.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">mdp<span style="color:#f92672">.</span>verbose <span style="color:#f92672">=</span> <span style="color:#66d9ef">False</span>
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">mdp<span style="color:#000;font-weight:bold">.</span>verbose <span style="color:#000;font-weight:bold">=</span> <span style="color:#000;font-weight:bold">False</span>
 
-print(<span style="color:#e6db74">&#39;Initial Q&#39;</span>)
-print(agent<span style="color:#f92672">.</span>Q)
+<span style="color:#0086b3">print</span>(<span style="color:#d14">&#39;Initial Q&#39;</span>)
+<span style="color:#0086b3">print</span>(agent<span style="color:#000;font-weight:bold">.</span>Q)
 
-<span style="color:#66d9ef">for</span> _ <span style="color:#f92672">in</span> range(<span style="color:#ae81ff">20000</span>):
-    state <span style="color:#f92672">=</span> mdp<span style="color:#f92672">.</span>reset()
-    done <span style="color:#f92672">=</span> <span style="color:#66d9ef">False</span>
-    <span style="color:#66d9ef">while</span> <span style="color:#f92672">not</span> done:
-        action <span style="color:#f92672">=</span> agent<span style="color:#f92672">.</span>act(state)
-        next_state, reward, done, _ <span style="color:#f92672">=</span> mdp<span style="color:#f92672">.</span>step(action)
+<span style="color:#000;font-weight:bold">for</span> _ <span style="color:#000;font-weight:bold">in</span> <span style="color:#0086b3">range</span>(<span style="color:#099">20000</span>):
+    state <span style="color:#000;font-weight:bold">=</span> mdp<span style="color:#000;font-weight:bold">.</span>reset()
+    done <span style="color:#000;font-weight:bold">=</span> <span style="color:#000;font-weight:bold">False</span>
+    <span style="color:#000;font-weight:bold">while</span> <span style="color:#000;font-weight:bold">not</span> done:
+        action <span style="color:#000;font-weight:bold">=</span> agent<span style="color:#000;font-weight:bold">.</span>act(state)
+        next_state, reward, done, _ <span style="color:#000;font-weight:bold">=</span> mdp<span style="color:#000;font-weight:bold">.</span>step(action)
         bellman_backup(agent, state, action, reward, next_state, done)
-        state <span style="color:#f92672">=</span> next_state
+        state <span style="color:#000;font-weight:bold">=</span> next_state
 
-print(<span style="color:#e6db74">&#39;</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">&#39;</span>)
-print(<span style="color:#e6db74">&#39;Converged Q&#39;</span>)
-print(agent<span style="color:#f92672">.</span>Q)
+<span style="color:#0086b3">print</span>(<span style="color:#d14">&#39;</span><span style="color:#d14">\n</span><span style="color:#d14">&#39;</span>)
+<span style="color:#0086b3">print</span>(<span style="color:#d14">&#39;Converged Q&#39;</span>)
+<span style="color:#0086b3">print</span>(agent<span style="color:#000;font-weight:bold">.</span>Q)
 </code></pre></div><pre><code>Initial Q
 {'Class 1': {'Study': -0.002, 'Go on Facebook': -0.001}, 'Class 2': {'Study': -0.002, 'Fall asleep': 0.0}, 'Class 3': {'Study': 0.01, 'Go to the pub': 0.0}, 'Facebook': {'Keep scrolling': -0.0049995000249993754, 'Close Facebook': -0.00200095}, 'Pub': {'Have a pint': 0.0}, 'Pass': {'Fall asleep': 0.0}, 'Asleep': {}}
 
@@ -434,11 +434,11 @@ Converged Q
 {'Class 1': {'Study': 1.3750628761712569, 'Go on Facebook': -11.288976651525505}, 'Class 2': {'Study': 4.485658109648779, 'Fall asleep': 0.0}, 'Class 3': {'Study': 9.999996524778595, 'Go to the pub': 1.8953439336946862}, 'Facebook': {'Keep scrolling': -11.233042781986304, 'Close Facebook': -6.6761905244797735}, 'Pub': {'Have a pint': 0.9312667143217461}, 'Pass': {'Fall asleep': 0.0}, 'Asleep': {}}
 </code></pre>
 <p>Note that although the policy evaluation process is guaranteed to converge eventually (for simple MDPs!), we are likely to see some discrepencies between runs of finite length because of the role of randomness in the data collection process. Here are the results of five independent repeats:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">{<span style="color:#e6db74">&#39;Class 1&#39;</span>: {<span style="color:#e6db74">&#39;Study&#39;</span>: <span style="color:#ae81ff">1.2650695038546025</span>, <span style="color:#e6db74">&#39;Go on Facebook&#39;</span>: <span style="color:#f92672">-</span><span style="color:#ae81ff">11.30468184426212</span>}, <span style="color:#e6db74">&#39;Class 2&#39;</span>: {<span style="color:#e6db74">&#39;Study&#39;</span>: <span style="color:#ae81ff">4.407552596737938</span>, <span style="color:#e6db74">&#39;Fall asleep&#39;</span>: <span style="color:#ae81ff">0.0</span>}, <span style="color:#e6db74">&#39;Class 3&#39;</span>: {<span style="color:#e6db74">&#39;Study&#39;</span>: <span style="color:#ae81ff">9.99999695776742</span>, <span style="color:#e6db74">&#39;Go to the pub&#39;</span>: <span style="color:#ae81ff">1.8487809354712246</span>}, <span style="color:#e6db74">&#39;Facebook&#39;</span>: {<span style="color:#e6db74">&#39;Keep scrolling&#39;</span>: <span style="color:#f92672">-</span><span style="color:#ae81ff">11.258053618560483</span>, <span style="color:#e6db74">&#39;Close Facebook&#39;</span>: <span style="color:#f92672">-</span><span style="color:#ae81ff">6.489974573408375</span>}, <span style="color:#e6db74">&#39;Pub&#39;</span>: {<span style="color:#e6db74">&#39;Have a pint&#39;</span>: <span style="color:#ae81ff">0.9454014270087486</span>}, <span style="color:#e6db74">&#39;Pass&#39;</span>: {<span style="color:#e6db74">&#39;Fall asleep&#39;</span>: <span style="color:#ae81ff">0.0</span>}, <span style="color:#e6db74">&#39;Asleep&#39;</span>: {}}
-{<span style="color:#e6db74">&#39;Class 1&#39;</span>: {<span style="color:#e6db74">&#39;Study&#39;</span>: <span style="color:#ae81ff">1.3338704627380917</span>, <span style="color:#e6db74">&#39;Go on Facebook&#39;</span>: <span style="color:#f92672">-</span><span style="color:#ae81ff">11.222578014516461</span>}, <span style="color:#e6db74">&#39;Class 2&#39;</span>: {<span style="color:#e6db74">&#39;Study&#39;</span>: <span style="color:#ae81ff">4.404498313710967</span>, <span style="color:#e6db74">&#39;Fall asleep&#39;</span>: <span style="color:#ae81ff">0.0</span>}, <span style="color:#e6db74">&#39;Class 3&#39;</span>: {<span style="color:#e6db74">&#39;Study&#39;</span>: <span style="color:#ae81ff">9.999996607231745</span>, <span style="color:#e6db74">&#39;Go to the pub&#39;</span>: <span style="color:#ae81ff">1.9330819535637127</span>}, <span style="color:#e6db74">&#39;Facebook&#39;</span>: {<span style="color:#e6db74">&#39;Keep scrolling&#39;</span>: <span style="color:#f92672">-</span><span style="color:#ae81ff">11.237574593720579</span>, <span style="color:#e6db74">&#39;Close Facebook&#39;</span>: <span style="color:#f92672">-</span><span style="color:#ae81ff">6.649035509952115</span>}, <span style="color:#e6db74">&#39;Pub&#39;</span>: {<span style="color:#e6db74">&#39;Have a pint&#39;</span>: <span style="color:#ae81ff">1.0198591832482675</span>}, <span style="color:#e6db74">&#39;Pass&#39;</span>: {<span style="color:#e6db74">&#39;Fall asleep&#39;</span>: <span style="color:#ae81ff">0.0</span>}, <span style="color:#e6db74">&#39;Asleep&#39;</span>: {}}
-{<span style="color:#e6db74">&#39;Class 1&#39;</span>: {<span style="color:#e6db74">&#39;Study&#39;</span>: <span style="color:#ae81ff">1.255108027766012</span>, <span style="color:#e6db74">&#39;Go on Facebook&#39;</span>: <span style="color:#f92672">-</span><span style="color:#ae81ff">11.190843458457234</span>}, <span style="color:#e6db74">&#39;Class 2&#39;</span>: {<span style="color:#e6db74">&#39;Study&#39;</span>: <span style="color:#ae81ff">4.3028079916966</span>, <span style="color:#e6db74">&#39;Fall asleep&#39;</span>: <span style="color:#ae81ff">0.0</span>}, <span style="color:#e6db74">&#39;Class 3&#39;</span>: {<span style="color:#e6db74">&#39;Study&#39;</span>: <span style="color:#ae81ff">9.999996368375</span>, <span style="color:#e6db74">&#39;Go to the pub&#39;</span>: <span style="color:#ae81ff">1.692402249138645</span>}, <span style="color:#e6db74">&#39;Facebook&#39;</span>: {<span style="color:#e6db74">&#39;Keep scrolling&#39;</span>: <span style="color:#f92672">-</span><span style="color:#ae81ff">11.009224020468848</span>, <span style="color:#e6db74">&#39;Close Facebook&#39;</span>: <span style="color:#f92672">-</span><span style="color:#ae81ff">6.456279660637165</span>}, <span style="color:#e6db74">&#39;Pub&#39;</span>: {<span style="color:#e6db74">&#39;Have a pint&#39;</span>: <span style="color:#ae81ff">0.7467114530860179</span>}, <span style="color:#e6db74">&#39;Pass&#39;</span>: {<span style="color:#e6db74">&#39;Fall asleep&#39;</span>: <span style="color:#ae81ff">0.0</span>}, <span style="color:#e6db74">&#39;Asleep&#39;</span>: {}}
-{<span style="color:#e6db74">&#39;Class 1&#39;</span>: {<span style="color:#e6db74">&#39;Study&#39;</span>: <span style="color:#ae81ff">1.2734946938741027</span>, <span style="color:#e6db74">&#39;Go on Facebook&#39;</span>: <span style="color:#f92672">-</span><span style="color:#ae81ff">11.328006914127434</span>}, <span style="color:#e6db74">&#39;Class 2&#39;</span>: {<span style="color:#e6db74">&#39;Study&#39;</span>: <span style="color:#ae81ff">4.256107269897298</span>, <span style="color:#e6db74">&#39;Fall asleep&#39;</span>: <span style="color:#ae81ff">0.0</span>}, <span style="color:#e6db74">&#39;Class 3&#39;</span>: {<span style="color:#e6db74">&#39;Study&#39;</span>: <span style="color:#ae81ff">9.99999635381211</span>, <span style="color:#e6db74">&#39;Go to the pub&#39;</span>: <span style="color:#ae81ff">1.74113336614775</span>}, <span style="color:#e6db74">&#39;Facebook&#39;</span>: {<span style="color:#e6db74">&#39;Keep scrolling&#39;</span>: <span style="color:#f92672">-</span><span style="color:#ae81ff">11.34039736455563</span>, <span style="color:#e6db74">&#39;Close Facebook&#39;</span>: <span style="color:#f92672">-</span><span style="color:#ae81ff">6.777709970724558</span>}, <span style="color:#e6db74">&#39;Pub&#39;</span>: {<span style="color:#e6db74">&#39;Have a pint&#39;</span>: <span style="color:#ae81ff">0.7694312629253455</span>}, <span style="color:#e6db74">&#39;Pass&#39;</span>: {<span style="color:#e6db74">&#39;Fall asleep&#39;</span>: <span style="color:#ae81ff">0.0</span>}, <span style="color:#e6db74">&#39;Asleep&#39;</span>: {}}
-{<span style="color:#e6db74">&#39;Class 1&#39;</span>: {<span style="color:#e6db74">&#39;Study&#39;</span>: <span style="color:#ae81ff">1.2650695038546025</span>, <span style="color:#e6db74">&#39;Go on Facebook&#39;</span>: <span style="color:#f92672">-</span><span style="color:#ae81ff">11.30468184426212</span>}, <span style="color:#e6db74">&#39;Class 2&#39;</span>: {<span style="color:#e6db74">&#39;Study&#39;</span>: <span style="color:#ae81ff">4.407552596737938</span>, <span style="color:#e6db74">&#39;Fall asleep&#39;</span>: <span style="color:#ae81ff">0.0</span>}, <span style="color:#e6db74">&#39;Class 3&#39;</span>: {<span style="color:#e6db74">&#39;Study&#39;</span>: <span style="color:#ae81ff">9.99999695776742</span>, <span style="color:#e6db74">&#39;Go to the pub&#39;</span>: <span style="color:#ae81ff">1.8487809354712246</span>}, <span style="color:#e6db74">&#39;Facebook&#39;</span>: {<span style="color:#e6db74">&#39;Keep scrolling&#39;</span>: <span style="color:#f92672">-</span><span style="color:#ae81ff">11.258053618560483</span>, <span style="color:#e6db74">&#39;Close Facebook&#39;</span>: <span style="color:#f92672">-</span><span style="color:#ae81ff">6.489974573408375</span>}, <span style="color:#e6db74">&#39;Pub&#39;</span>: {<span style="color:#e6db74">&#39;Have a pint&#39;</span>: <span style="color:#ae81ff">0.9454014270087486</span>}, <span style="color:#e6db74">&#39;Pass&#39;</span>: {<span style="color:#e6db74">&#39;Fall asleep&#39;</span>: <span style="color:#ae81ff">0.0</span>}, <span style="color:#e6db74">&#39;Asleep&#39;</span>: {}}
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">{<span style="color:#d14">&#39;Class 1&#39;</span>: {<span style="color:#d14">&#39;Study&#39;</span>: <span style="color:#099">1.2650695038546025</span>, <span style="color:#d14">&#39;Go on Facebook&#39;</span>: <span style="color:#000;font-weight:bold">-</span><span style="color:#099">11.30468184426212</span>}, <span style="color:#d14">&#39;Class 2&#39;</span>: {<span style="color:#d14">&#39;Study&#39;</span>: <span style="color:#099">4.407552596737938</span>, <span style="color:#d14">&#39;Fall asleep&#39;</span>: <span style="color:#099">0.0</span>}, <span style="color:#d14">&#39;Class 3&#39;</span>: {<span style="color:#d14">&#39;Study&#39;</span>: <span style="color:#099">9.99999695776742</span>, <span style="color:#d14">&#39;Go to the pub&#39;</span>: <span style="color:#099">1.8487809354712246</span>}, <span style="color:#d14">&#39;Facebook&#39;</span>: {<span style="color:#d14">&#39;Keep scrolling&#39;</span>: <span style="color:#000;font-weight:bold">-</span><span style="color:#099">11.258053618560483</span>, <span style="color:#d14">&#39;Close Facebook&#39;</span>: <span style="color:#000;font-weight:bold">-</span><span style="color:#099">6.489974573408375</span>}, <span style="color:#d14">&#39;Pub&#39;</span>: {<span style="color:#d14">&#39;Have a pint&#39;</span>: <span style="color:#099">0.9454014270087486</span>}, <span style="color:#d14">&#39;Pass&#39;</span>: {<span style="color:#d14">&#39;Fall asleep&#39;</span>: <span style="color:#099">0.0</span>}, <span style="color:#d14">&#39;Asleep&#39;</span>: {}}
+{<span style="color:#d14">&#39;Class 1&#39;</span>: {<span style="color:#d14">&#39;Study&#39;</span>: <span style="color:#099">1.3338704627380917</span>, <span style="color:#d14">&#39;Go on Facebook&#39;</span>: <span style="color:#000;font-weight:bold">-</span><span style="color:#099">11.222578014516461</span>}, <span style="color:#d14">&#39;Class 2&#39;</span>: {<span style="color:#d14">&#39;Study&#39;</span>: <span style="color:#099">4.404498313710967</span>, <span style="color:#d14">&#39;Fall asleep&#39;</span>: <span style="color:#099">0.0</span>}, <span style="color:#d14">&#39;Class 3&#39;</span>: {<span style="color:#d14">&#39;Study&#39;</span>: <span style="color:#099">9.999996607231745</span>, <span style="color:#d14">&#39;Go to the pub&#39;</span>: <span style="color:#099">1.9330819535637127</span>}, <span style="color:#d14">&#39;Facebook&#39;</span>: {<span style="color:#d14">&#39;Keep scrolling&#39;</span>: <span style="color:#000;font-weight:bold">-</span><span style="color:#099">11.237574593720579</span>, <span style="color:#d14">&#39;Close Facebook&#39;</span>: <span style="color:#000;font-weight:bold">-</span><span style="color:#099">6.649035509952115</span>}, <span style="color:#d14">&#39;Pub&#39;</span>: {<span style="color:#d14">&#39;Have a pint&#39;</span>: <span style="color:#099">1.0198591832482675</span>}, <span style="color:#d14">&#39;Pass&#39;</span>: {<span style="color:#d14">&#39;Fall asleep&#39;</span>: <span style="color:#099">0.0</span>}, <span style="color:#d14">&#39;Asleep&#39;</span>: {}}
+{<span style="color:#d14">&#39;Class 1&#39;</span>: {<span style="color:#d14">&#39;Study&#39;</span>: <span style="color:#099">1.255108027766012</span>, <span style="color:#d14">&#39;Go on Facebook&#39;</span>: <span style="color:#000;font-weight:bold">-</span><span style="color:#099">11.190843458457234</span>}, <span style="color:#d14">&#39;Class 2&#39;</span>: {<span style="color:#d14">&#39;Study&#39;</span>: <span style="color:#099">4.3028079916966</span>, <span style="color:#d14">&#39;Fall asleep&#39;</span>: <span style="color:#099">0.0</span>}, <span style="color:#d14">&#39;Class 3&#39;</span>: {<span style="color:#d14">&#39;Study&#39;</span>: <span style="color:#099">9.999996368375</span>, <span style="color:#d14">&#39;Go to the pub&#39;</span>: <span style="color:#099">1.692402249138645</span>}, <span style="color:#d14">&#39;Facebook&#39;</span>: {<span style="color:#d14">&#39;Keep scrolling&#39;</span>: <span style="color:#000;font-weight:bold">-</span><span style="color:#099">11.009224020468848</span>, <span style="color:#d14">&#39;Close Facebook&#39;</span>: <span style="color:#000;font-weight:bold">-</span><span style="color:#099">6.456279660637165</span>}, <span style="color:#d14">&#39;Pub&#39;</span>: {<span style="color:#d14">&#39;Have a pint&#39;</span>: <span style="color:#099">0.7467114530860179</span>}, <span style="color:#d14">&#39;Pass&#39;</span>: {<span style="color:#d14">&#39;Fall asleep&#39;</span>: <span style="color:#099">0.0</span>}, <span style="color:#d14">&#39;Asleep&#39;</span>: {}}
+{<span style="color:#d14">&#39;Class 1&#39;</span>: {<span style="color:#d14">&#39;Study&#39;</span>: <span style="color:#099">1.2734946938741027</span>, <span style="color:#d14">&#39;Go on Facebook&#39;</span>: <span style="color:#000;font-weight:bold">-</span><span style="color:#099">11.328006914127434</span>}, <span style="color:#d14">&#39;Class 2&#39;</span>: {<span style="color:#d14">&#39;Study&#39;</span>: <span style="color:#099">4.256107269897298</span>, <span style="color:#d14">&#39;Fall asleep&#39;</span>: <span style="color:#099">0.0</span>}, <span style="color:#d14">&#39;Class 3&#39;</span>: {<span style="color:#d14">&#39;Study&#39;</span>: <span style="color:#099">9.99999635381211</span>, <span style="color:#d14">&#39;Go to the pub&#39;</span>: <span style="color:#099">1.74113336614775</span>}, <span style="color:#d14">&#39;Facebook&#39;</span>: {<span style="color:#d14">&#39;Keep scrolling&#39;</span>: <span style="color:#000;font-weight:bold">-</span><span style="color:#099">11.34039736455563</span>, <span style="color:#d14">&#39;Close Facebook&#39;</span>: <span style="color:#000;font-weight:bold">-</span><span style="color:#099">6.777709970724558</span>}, <span style="color:#d14">&#39;Pub&#39;</span>: {<span style="color:#d14">&#39;Have a pint&#39;</span>: <span style="color:#099">0.7694312629253455</span>}, <span style="color:#d14">&#39;Pass&#39;</span>: {<span style="color:#d14">&#39;Fall asleep&#39;</span>: <span style="color:#099">0.0</span>}, <span style="color:#d14">&#39;Asleep&#39;</span>: {}}
+{<span style="color:#d14">&#39;Class 1&#39;</span>: {<span style="color:#d14">&#39;Study&#39;</span>: <span style="color:#099">1.2650695038546025</span>, <span style="color:#d14">&#39;Go on Facebook&#39;</span>: <span style="color:#000;font-weight:bold">-</span><span style="color:#099">11.30468184426212</span>}, <span style="color:#d14">&#39;Class 2&#39;</span>: {<span style="color:#d14">&#39;Study&#39;</span>: <span style="color:#099">4.407552596737938</span>, <span style="color:#d14">&#39;Fall asleep&#39;</span>: <span style="color:#099">0.0</span>}, <span style="color:#d14">&#39;Class 3&#39;</span>: {<span style="color:#d14">&#39;Study&#39;</span>: <span style="color:#099">9.99999695776742</span>, <span style="color:#d14">&#39;Go to the pub&#39;</span>: <span style="color:#099">1.8487809354712246</span>}, <span style="color:#d14">&#39;Facebook&#39;</span>: {<span style="color:#d14">&#39;Keep scrolling&#39;</span>: <span style="color:#000;font-weight:bold">-</span><span style="color:#099">11.258053618560483</span>, <span style="color:#d14">&#39;Close Facebook&#39;</span>: <span style="color:#000;font-weight:bold">-</span><span style="color:#099">6.489974573408375</span>}, <span style="color:#d14">&#39;Pub&#39;</span>: {<span style="color:#d14">&#39;Have a pint&#39;</span>: <span style="color:#099">0.9454014270087486</span>}, <span style="color:#d14">&#39;Pass&#39;</span>: {<span style="color:#d14">&#39;Fall asleep&#39;</span>: <span style="color:#099">0.0</span>}, <span style="color:#d14">&#39;Asleep&#39;</span>: {}}
 </code></pre></div><pre><code>{'Class 1': {'Study': 1.2650695038546025,
   'Go on Facebook': -11.30468184426212},
  'Class 2': {'Study': 4.407552596737938, 'Fall asleep': 0.0},
@@ -455,28 +455,28 @@ Converged Q
 <p>Having evaluated our policy $\pi$, how can we go about obtaining a better one? This question is the heart of <em>policy improvement</em>, perhaps the fundamental concept of RL. Recall, when we performed policy evaluation we obtained the value of taking every action in every state. Thus, we can perform policy improvement readily by picking our current best estimate of the optimal action from each state &ndash; so-called <em>greedy</em> action selection. Once we&rsquo;ve obtained a new policy, we can evaluate it as before. Continually iterating between policy evaluation and policy improvement in this way, we are guarenteed to reach the optimal policy $\pi^*$ according to the policy improvement theorem.</p>
 <h3 id="31--q-learning-combining-policy-evaluation-and-improvement">3.1 | Q-learning: Combining Policy Evaluation and Improvement</h3>
 <img src='https://github.com/tombewley/one-hour-rl/blob/main/images/q-learning.png?raw=true' width='700'>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#f92672">from</span> mdp <span style="color:#f92672">import</span> StudentMDP
-mdp <span style="color:#f92672">=</span> StudentMDP(verbose<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>)
-</code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#f92672">from</span> agent <span style="color:#f92672">import</span> QLearningAgent
-agent <span style="color:#f92672">=</span> QLearningAgent(mdp, epsilon<span style="color:#f92672">=</span><span style="color:#ae81ff">1.0</span>, alpha<span style="color:#f92672">=</span><span style="color:#ae81ff">0.2</span>, gamma<span style="color:#f92672">=</span><span style="color:#ae81ff">0.9</span>)
-</code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">NUM_EPS <span style="color:#f92672">=</span> <span style="color:#ae81ff">50</span>
-mdp<span style="color:#f92672">.</span>ep <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>
-<span style="color:#66d9ef">while</span> mdp<span style="color:#f92672">.</span>ep <span style="color:#f92672">&lt;</span> NUM_EPS:
-    state <span style="color:#f92672">=</span> mdp<span style="color:#f92672">.</span>reset()
-    done <span style="color:#f92672">=</span> <span style="color:#66d9ef">False</span>
-    <span style="color:#66d9ef">while</span> <span style="color:#f92672">not</span> done:
-        action <span style="color:#f92672">=</span> agent<span style="color:#f92672">.</span>act(state)
-        next_state, reward, done, info <span style="color:#f92672">=</span> mdp<span style="color:#f92672">.</span>step(action)
-        agent<span style="color:#f92672">.</span>learn(state, action, reward, next_state, done)
-        state <span style="color:#f92672">=</span> next_state
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#000;font-weight:bold">from</span> <span style="color:#555">mdp</span> <span style="color:#000;font-weight:bold">import</span> StudentMDP
+mdp <span style="color:#000;font-weight:bold">=</span> StudentMDP(verbose<span style="color:#000;font-weight:bold">=</span><span style="color:#000;font-weight:bold">True</span>)
+</code></pre></div><div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#000;font-weight:bold">from</span> <span style="color:#555">agent</span> <span style="color:#000;font-weight:bold">import</span> QLearningAgent
+agent <span style="color:#000;font-weight:bold">=</span> QLearningAgent(mdp, epsilon<span style="color:#000;font-weight:bold">=</span><span style="color:#099">1.0</span>, alpha<span style="color:#000;font-weight:bold">=</span><span style="color:#099">0.2</span>, gamma<span style="color:#000;font-weight:bold">=</span><span style="color:#099">0.9</span>)
+</code></pre></div><div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">NUM_EPS <span style="color:#000;font-weight:bold">=</span> <span style="color:#099">50</span>
+mdp<span style="color:#000;font-weight:bold">.</span>ep <span style="color:#000;font-weight:bold">=</span> <span style="color:#099">0</span>
+<span style="color:#000;font-weight:bold">while</span> mdp<span style="color:#000;font-weight:bold">.</span>ep <span style="color:#000;font-weight:bold">&lt;</span> NUM_EPS:
+    state <span style="color:#000;font-weight:bold">=</span> mdp<span style="color:#000;font-weight:bold">.</span>reset()
+    done <span style="color:#000;font-weight:bold">=</span> <span style="color:#000;font-weight:bold">False</span>
+    <span style="color:#000;font-weight:bold">while</span> <span style="color:#000;font-weight:bold">not</span> done:
+        action <span style="color:#000;font-weight:bold">=</span> agent<span style="color:#000;font-weight:bold">.</span>act(state)
+        next_state, reward, done, info <span style="color:#000;font-weight:bold">=</span> mdp<span style="color:#000;font-weight:bold">.</span>step(action)
+        agent<span style="color:#000;font-weight:bold">.</span>learn(state, action, reward, next_state, done)
+        state <span style="color:#000;font-weight:bold">=</span> next_state
 
-    print(<span style="color:#e6db74">&#34;Value function:&#34;</span>)
-    print(agent<span style="color:#f92672">.</span>Q)
-    print(<span style="color:#e6db74">&#34;Policy:&#34;</span>)
-    print(agent<span style="color:#f92672">.</span>policy)
-    print(<span style="color:#e6db74">&#34;Epsilon:&#34;</span>, agent<span style="color:#f92672">.</span>epsilon)
+    <span style="color:#0086b3">print</span>(<span style="color:#d14">&#34;Value function:&#34;</span>)
+    <span style="color:#0086b3">print</span>(agent<span style="color:#000;font-weight:bold">.</span>Q)
+    <span style="color:#0086b3">print</span>(<span style="color:#d14">&#34;Policy:&#34;</span>)
+    <span style="color:#0086b3">print</span>(agent<span style="color:#000;font-weight:bold">.</span>policy)
+    <span style="color:#0086b3">print</span>(<span style="color:#d14">&#34;Epsilon:&#34;</span>, agent<span style="color:#000;font-weight:bold">.</span>epsilon)
     
-    agent<span style="color:#f92672">.</span>epsilon <span style="color:#f92672">=</span> max(agent<span style="color:#f92672">.</span>epsilon <span style="color:#f92672">-</span> <span style="color:#ae81ff">1</span> <span style="color:#f92672">/</span> (NUM_EPS<span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>), <span style="color:#ae81ff">0</span>)
+    agent<span style="color:#000;font-weight:bold">.</span>epsilon <span style="color:#000;font-weight:bold">=</span> <span style="color:#0086b3">max</span>(agent<span style="color:#000;font-weight:bold">.</span>epsilon <span style="color:#000;font-weight:bold">-</span> <span style="color:#099">1</span> <span style="color:#000;font-weight:bold">/</span> (NUM_EPS<span style="color:#000;font-weight:bold">-</span><span style="color:#099">1</span>), <span style="color:#099">0</span>)
 </code></pre></div><pre><code>=========================== EPISODE   1 ===========================
 | Time  | State    | Action         | Reward | Next state | Done  |
 |-------|----------|----------------|--------|------------|-------|
@@ -508,38 +508,38 @@ Epsilon: 0
 <p>So far, we&rsquo;ve tabularised the state-action space. Whilst useful for explaining the fundamental concepts that underpin RL, the real world state-action spaces are generally continuous and thus impossible to tabularise. To combat this, function approximators are used instead. In the past these included x, but more recently, deep neural networks have been used giving rise to the field of Deep Reinforcement Learning.</p>
 <p>The seminal Deep RL algorithm is Deep Q Learning which uses neural networks to represent the $Q$ function. The network takes the current obervation $o_t$ as input and predicts the value of each action. The agent&rsquo;s policy is $\epsilon$-greedy as before i.e. it takes the value-maximising action with probability $1 - \epsilon$. Deep Q learning</p>
 <p>Below, we run 500 episodes of the canonical Cartpole task using Deep Q learning. The agent&rsquo;s goal is to balance the pole in the upright position for as long as possible starting from an initially random position.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#f92672">import</span> gym
-<span style="color:#f92672">from</span> dqn_agent <span style="color:#f92672">import</span> Agent
-<span style="color:#f92672">import</span> numpy <span style="color:#66d9ef">as</span> np
-</code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">env <span style="color:#f92672">=</span> gym<span style="color:#f92672">.</span>make(<span style="color:#e6db74">&#39;CartPole-v1&#39;</span>)
-agent <span style="color:#f92672">=</span> Agent(gamma<span style="color:#f92672">=</span><span style="color:#ae81ff">0.99</span>, epsilon<span style="color:#f92672">=</span><span style="color:#ae81ff">0.9</span>, lr<span style="color:#f92672">=</span><span style="color:#ae81ff">0.0001</span>, n_actions<span style="color:#f92672">=</span>env<span style="color:#f92672">.</span>action_space<span style="color:#f92672">.</span>n, input_dims<span style="color:#f92672">=</span>[env<span style="color:#f92672">.</span>observation_space<span style="color:#f92672">.</span>shape[<span style="color:#ae81ff">0</span>]],
-              mem_size<span style="color:#f92672">=</span><span style="color:#ae81ff">50000</span>, batch_size<span style="color:#f92672">=</span><span style="color:#ae81ff">128</span>,  eps_dec<span style="color:#f92672">=</span><span style="color:#ae81ff">1e-3</span>, eps_min<span style="color:#f92672">=</span><span style="color:#ae81ff">0.05</span>, replace<span style="color:#f92672">=</span><span style="color:#ae81ff">1000</span>,
-              env_name<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;cartpole&#39;</span>, chkpt_dir<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;tmp/dqn&#39;</span>)
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#000;font-weight:bold">import</span> <span style="color:#555">gym</span>
+<span style="color:#000;font-weight:bold">from</span> <span style="color:#555">dqn_agent</span> <span style="color:#000;font-weight:bold">import</span> Agent
+<span style="color:#000;font-weight:bold">import</span> <span style="color:#555">numpy</span> <span style="color:#000;font-weight:bold">as</span> <span style="color:#555">np</span>
+</code></pre></div><div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">env <span style="color:#000;font-weight:bold">=</span> gym<span style="color:#000;font-weight:bold">.</span>make(<span style="color:#d14">&#39;CartPole-v1&#39;</span>)
+agent <span style="color:#000;font-weight:bold">=</span> Agent(gamma<span style="color:#000;font-weight:bold">=</span><span style="color:#099">0.99</span>, epsilon<span style="color:#000;font-weight:bold">=</span><span style="color:#099">0.9</span>, lr<span style="color:#000;font-weight:bold">=</span><span style="color:#099">0.0001</span>, n_actions<span style="color:#000;font-weight:bold">=</span>env<span style="color:#000;font-weight:bold">.</span>action_space<span style="color:#000;font-weight:bold">.</span>n, input_dims<span style="color:#000;font-weight:bold">=</span>[env<span style="color:#000;font-weight:bold">.</span>observation_space<span style="color:#000;font-weight:bold">.</span>shape[<span style="color:#099">0</span>]],
+              mem_size<span style="color:#000;font-weight:bold">=</span><span style="color:#099">50000</span>, batch_size<span style="color:#000;font-weight:bold">=</span><span style="color:#099">128</span>,  eps_dec<span style="color:#000;font-weight:bold">=</span><span style="color:#099">1e-3</span>, eps_min<span style="color:#000;font-weight:bold">=</span><span style="color:#099">0.05</span>, replace<span style="color:#000;font-weight:bold">=</span><span style="color:#099">1000</span>,
+              env_name<span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#39;cartpole&#39;</span>, chkpt_dir<span style="color:#000;font-weight:bold">=</span><span style="color:#d14">&#39;tmp/dqn&#39;</span>)
 
-best_score <span style="color:#f92672">=</span> <span style="color:#f92672">-</span>np<span style="color:#f92672">.</span>inf
-episodes <span style="color:#f92672">=</span> <span style="color:#ae81ff">500</span>
-scores, avg_score, eps_history <span style="color:#f92672">=</span> [], [], []
+best_score <span style="color:#000;font-weight:bold">=</span> <span style="color:#000;font-weight:bold">-</span>np<span style="color:#000;font-weight:bold">.</span>inf
+episodes <span style="color:#000;font-weight:bold">=</span> <span style="color:#099">500</span>
+scores, avg_score, eps_history <span style="color:#000;font-weight:bold">=</span> [], [], []
 
-<span style="color:#66d9ef">for</span> i <span style="color:#f92672">in</span> range(episodes):
-    score <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>
-    done <span style="color:#f92672">=</span> <span style="color:#66d9ef">False</span>
-    observation <span style="color:#f92672">=</span> env<span style="color:#f92672">.</span>reset()
-    env<span style="color:#f92672">.</span>render()
-    <span style="color:#66d9ef">while</span> <span style="color:#f92672">not</span> done:
-        action <span style="color:#f92672">=</span> agent<span style="color:#f92672">.</span>choose_action(observation)
-        observation_, reward, done, info <span style="color:#f92672">=</span> env<span style="color:#f92672">.</span>step(action)
-        score <span style="color:#f92672">+=</span> reward
-        agent<span style="color:#f92672">.</span>store_transition(observation, action, reward, observation_, done)
-        agent<span style="color:#f92672">.</span>learn()
-        observation <span style="color:#f92672">=</span> observation_
-        env<span style="color:#f92672">.</span>render()
+<span style="color:#000;font-weight:bold">for</span> i <span style="color:#000;font-weight:bold">in</span> <span style="color:#0086b3">range</span>(episodes):
+    score <span style="color:#000;font-weight:bold">=</span> <span style="color:#099">0</span>
+    done <span style="color:#000;font-weight:bold">=</span> <span style="color:#000;font-weight:bold">False</span>
+    observation <span style="color:#000;font-weight:bold">=</span> env<span style="color:#000;font-weight:bold">.</span>reset()
+    env<span style="color:#000;font-weight:bold">.</span>render()
+    <span style="color:#000;font-weight:bold">while</span> <span style="color:#000;font-weight:bold">not</span> done:
+        action <span style="color:#000;font-weight:bold">=</span> agent<span style="color:#000;font-weight:bold">.</span>choose_action(observation)
+        observation_, reward, done, info <span style="color:#000;font-weight:bold">=</span> env<span style="color:#000;font-weight:bold">.</span>step(action)
+        score <span style="color:#000;font-weight:bold">+=</span> reward
+        agent<span style="color:#000;font-weight:bold">.</span>store_transition(observation, action, reward, observation_, done)
+        agent<span style="color:#000;font-weight:bold">.</span>learn()
+        observation <span style="color:#000;font-weight:bold">=</span> observation_
+        env<span style="color:#000;font-weight:bold">.</span>render()
     
-    scores<span style="color:#f92672">.</span>append(score)
-    eps_history<span style="color:#f92672">.</span>append(agent<span style="color:#f92672">.</span>epsilon)
+    scores<span style="color:#000;font-weight:bold">.</span>append(score)
+    eps_history<span style="color:#000;font-weight:bold">.</span>append(agent<span style="color:#000;font-weight:bold">.</span>epsilon)
     
-    avg_score <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>mean(scores[<span style="color:#f92672">-</span><span style="color:#ae81ff">100</span>:])
+    avg_score <span style="color:#000;font-weight:bold">=</span> np<span style="color:#000;font-weight:bold">.</span>mean(scores[<span style="color:#000;font-weight:bold">-</span><span style="color:#099">100</span>:])
     
-    print(<span style="color:#e6db74">&#39;episode&#39;</span>, i, <span style="color:#e6db74">&#39;score </span><span style="color:#e6db74">%.2f</span><span style="color:#e6db74">&#39;</span> <span style="color:#f92672">%</span> score, <span style="color:#e6db74">&#39;average score </span><span style="color:#e6db74">%.2f</span><span style="color:#e6db74">&#39;</span> <span style="color:#f92672">%</span> avg_score)
+    <span style="color:#0086b3">print</span>(<span style="color:#d14">&#39;episode&#39;</span>, i, <span style="color:#d14">&#39;score </span><span style="color:#d14">%.2f</span><span style="color:#d14">&#39;</span> <span style="color:#000;font-weight:bold">%</span> score, <span style="color:#d14">&#39;average score </span><span style="color:#d14">%.2f</span><span style="color:#d14">&#39;</span> <span style="color:#000;font-weight:bold">%</span> avg_score)
 </code></pre></div><h1 id="5--what-did-we-miss-out">5 | What Did We Miss Out?</h1>
 <ul>
 <li>Dynamic programming (when transition probabilities are known)</li>
@@ -565,8 +565,7 @@ scores, avg_score, eps_history <span style="color:#f92672">=</span> [], [], []
 
 
 
-
-<script type="text/javascript" src="https://enjeeneer.io/bundle.min.fa9e501ff3b82a88b63ca213bfa928109dc0705a2888c500a81855af3482779267d5a4a7975bd933200bdd3a04a958b8261a4d100d95581c13bcd3d17a9e05ab.js" integrity="sha512-&#43;p5QH/O4Koi2PKITv6koEJ3AcFooiMUAqBhVrzSCd5Jn1aSnl1vZMyAL3ToEqVi4JhpNEA2VWBwTvNPRep4Fqw=="></script>
+<script type="text/javascript" src="https://enjeeneer.io/bundle.min.7015b843bafc394b6094818242f153559f5ca94b331b9faaf6132652c59619aefe60ae36e1637f7ee14fd953892639f466c25095c36d42203a1c195313e93212.js" integrity="sha512-cBW4Q7r8OUtglIGCQvFTVZ9cqUszG5&#43;q9hMmUsWWGa7&#43;YK424WN/fuFP2VOJJjn0ZsJQlcNtQiA6HBlTE&#43;kyEg=="></script>
     
 <script type="application/javascript">
 var doNotTrack = false;
@@ -581,6 +580,10 @@ if (!doNotTrack) {
 }
 </script>
 
+
+    
+        <script src="https://enjeeneer.io/js/copy-code.js"></script>
+    
 
 
     </body>

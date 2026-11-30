@@ -240,3 +240,67 @@ figure.portrait {
   margin: 0 0 28px;
 }
 figure.portrait img { width: 100%; }
+
+/* ---------- Code blocks and BibTeX citations ---------- */
+/* Light, quiet blocks instead of the theme's black monokai ones. Chroma writes inline
+   colours, so the background and base colour need !important to override them. */
+
+:root {
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --code-bg: #f7f7f5;
+}
+
+.post-content pre,
+.post-content pre[style] {
+  background: var(--code-bg) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 16px 18px;
+  margin: 1.2em 0 1.6em;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-x: auto;
+}
+.post-content pre code {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  background: none;
+  padding: 0;
+  margin: 0;
+}
+.post-content .highlight { margin: 0; }
+
+/* Inline code */
+.post-content :not(pre) > code {
+  font-family: var(--mono);
+  background: var(--code-bg);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 0 4px;
+  font-size: 0.85em;
+}
+
+/* Copy button (added by /js/copy-code.js) */
+.code-wrap { position: relative; }
+.copy-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--muted);
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 2px 8px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.code-wrap:hover .copy-btn,
+.copy-btn:focus-visible { opacity: 1; }
+.copy-btn:hover { color: var(--text); border-color: #cfcfcf; }
+@media (hover: none) { .copy-btn { opacity: 1; } }
