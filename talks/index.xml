@@ -7,7 +7,17 @@
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <copyright>&lt;a href=&#34;https://creativecommons.org/licenses/by-nc/4.0/&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;CC BY-NC 4.0&lt;/a&gt;</copyright>
-    <lastBuildDate>Wed, 19 Feb 2025 22:20:33 +0000</lastBuildDate><atom:link href="https://enjeeneer.io/talks/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sat, 11 Jul 2026 12:00:00 +0900</lastBuildDate><atom:link href="https://enjeeneer.io/talks/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Towards Superhuman Forecasting</title>
+      <link>https://enjeeneer.io/talks/2026-07-11-icml-forecasting/</link>
+      <pubDate>Sat, 11 Jul 2026 12:00:00 +0900</pubDate>
+      
+      <guid>https://enjeeneer.io/talks/2026-07-11-icml-forecasting/</guid>
+      <description>Invited talk at the AI forecasting workshop at ICML 2026. It covers the history of AI forecasting and the two engines that got models to human-level forecasting performance. It then explains why those engines may not get us to superhuman performance, and proposes two fixes: a new kind of forecasting tournament, and training forecasting models with reinforcement learning.
+[Watch the talk on the Mantic blog]</description>
+    </item>
+    
     <item>
       <title>PhD Viva</title>
       <link>https://enjeeneer.io/talks/viva/</link>

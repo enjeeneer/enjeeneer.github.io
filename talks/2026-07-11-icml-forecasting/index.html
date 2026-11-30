@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="author" content="Scott Jeen">
+<meta name="description" content="Invited talk at the AI forecasting workshop at ICML 2026. It covers the history of AI forecasting and the two engines that got models to human-level forecasting performance. It then explains why those engines may not get us to superhuman performance, and proposes two fixes: a new kind of forecasting tournament, and training forecasting models with reinforcement learning.
+[Watch the talk on the Mantic blog]" />
+<meta name="keywords" content="Scott Jeen, untagged" />
+<meta name="robots" content="noodp" />
+<meta name="theme-color" content="#ffffff" />
+<link rel="canonical" href="https://enjeeneer.io/talks/2026-07-11-icml-forecasting/" />
+
+
+<script type="application/javascript">
+var doNotTrack = false;
+if (!doNotTrack) {
+	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+	ga('create', 'UA-192648932-1', 'auto');
+	
+	ga('send', 'pageview');
+}
+</script>
+
+
+    <title>
+        
+            Towards Superhuman Forecasting :: Scott Jeen  — AI researcher
+        
+    </title>
+
+
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.5.0/css/flag-icon.min.css" rel="stylesheet"
+    type="text/css">
+
+
+
+<link rel="stylesheet" href="https://enjeeneer.io/main.cbec4bded5981a9639be0a9253dbc5636fb308fba08c31a50670aee0a034a132.css">
+
+
+    
+        <link rel="stylesheet" type="text/css" href="https://enjeeneer.io/css/custom.css">
+    
+
+
+
+    <link rel="apple-touch-icon" sizes="180x180" href="https://enjeeneer.io/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://enjeeneer.io/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://enjeeneer.io/favicon-16x16.png">
+    <link rel="manifest" href="https://enjeeneer.io/site.webmanifest">
+    <link rel="mask-icon" href="https://enjeeneer.io/safari-pinned-tab.svg" color="#282828">
+    <link rel="shortcut icon" href="https://enjeeneer.io/favicon.ico">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="theme-color" content="#ffffff">
+
+
+
+<meta itemprop="name" content="Towards Superhuman Forecasting">
+<meta itemprop="description" content="Invited talk at the AI forecasting workshop at ICML 2026. It covers the history of AI forecasting and the two engines that got models to human-level forecasting performance. It then explains why those engines may not get us to superhuman performance, and proposes two fixes: a new kind of forecasting tournament, and training forecasting models with reinforcement learning.
+[Watch the talk on the Mantic blog]"><meta itemprop="datePublished" content="2026-07-11T12:00:00+09:00" />
+<meta itemprop="dateModified" content="2026-07-11T12:00:00+09:00" />
+<meta itemprop="wordCount" content="65"><meta itemprop="image" content="https://enjeeneer.io"/>
+<meta itemprop="keywords" content="untagged," />
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:image" content="https://enjeeneer.io"/>
+
+<meta name="twitter:title" content="Towards Superhuman Forecasting"/>
+<meta name="twitter:description" content="Invited talk at the AI forecasting workshop at ICML 2026. It covers the history of AI forecasting and the two engines that got models to human-level forecasting performance. It then explains why those engines may not get us to superhuman performance, and proposes two fixes: a new kind of forecasting tournament, and training forecasting models with reinforcement learning.
+[Watch the talk on the Mantic blog]"/>
+
+
+
+    <meta property="og:title" content="Towards Superhuman Forecasting" />
+<meta property="og:description" content="Invited talk at the AI forecasting workshop at ICML 2026. It covers the history of AI forecasting and the two engines that got models to human-level forecasting performance. It then explains why those engines may not get us to superhuman performance, and proposes two fixes: a new kind of forecasting tournament, and training forecasting models with reinforcement learning.
+[Watch the talk on the Mantic blog]" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://enjeeneer.io/talks/2026-07-11-icml-forecasting/" /><meta property="og:image" content="https://enjeeneer.io"/><meta property="article:section" content="talks" />
+<meta property="article:published_time" content="2026-07-11T12:00:00+09:00" />
+<meta property="article:modified_time" content="2026-07-11T12:00:00+09:00" />
+
+
+
+
+
+
+
+    <meta property="article:published_time" content="2026-07-11 12:00:00 &#43;0900 &#43;0900" />
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libertinus+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.0.1/es5/tex-mml-chtml.js"></script>
+
+    
+    </head>
+
+    <body class="">
+        <div class="container">
+            <header class="header">
+    
+<script type="application/javascript">
+var doNotTrack = false;
+if (!doNotTrack) {
+	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+	ga('create', 'UA-192648932-1', 'auto');
+	
+	ga('send', 'pageview');
+}
+</script>
+    <span class="header__inner">
+        <span class="header__right">
+            
+                <nav class="menu">
+    <ul class="menu__inner"><li><a href="https://enjeeneer.io/">about</a></li><li><a href="https://enjeeneer.io/posts/">posts</a></li><li><a href="https://enjeeneer.io/projects/">projects</a></li><li><a href="https://scholar.google.com/citations?user=3HPX720AAAAJ&amp;hl=en&amp;oi=ao">scholar</a></li><li><a href="https://enjeeneer.io/talks/">talks</a></li>
+    </ul>
+</nav>
+
+                <span class="menu-trigger">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M0 0h24v24H0z" fill="none"/>
+                        <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+                    </svg>
+                </span>
+            
+
+        </span>
+    </span>
+</header>
+
+
+            <div class="content">
+                
+    <main class="post">
+        <article>
+            <h1 class="post-title"><a href="https://enjeeneer.io/talks/2026-07-11-icml-forecasting/">Towards Superhuman Forecasting</a></h1>
+
+            
+            
+            
+            
+            
+                <p class="post-meta">ICML 2026</p>
+            
+            
+
+            
+
+            
+
+            <div class="post-content">
+                <p>Invited talk at the <a href="https://forecasting-workshop.github.io/">AI forecasting workshop</a> at ICML 2026. It covers the history of AI forecasting and the two engines that got models to human-level forecasting performance. It then explains why those engines may not get us to superhuman performance, and proposes two fixes: a new kind of forecasting tournament, and training forecasting models with reinforcement learning.</p>
+<p>[<a href="https://blog.mantic.com/p/towards-superhuman-forecasting">Watch the talk on the Mantic blog</a>]</p>
+
+            </div>
+        </article>
+    </main>
+
+            </div>
+
+            
+        </div>
+
+        
+
+
+
+
+<script type="text/javascript" src="https://enjeeneer.io/bundle.min.fa9e501ff3b82a88b63ca213bfa928109dc0705a2888c500a81855af3482779267d5a4a7975bd933200bdd3a04a958b8261a4d100d95581c13bcd3d17a9e05ab.js" integrity="sha512-&#43;p5QH/O4Koi2PKITv6koEJ3AcFooiMUAqBhVrzSCd5Jn1aSnl1vZMyAL3ToEqVi4JhpNEA2VWBwTvNPRep4Fqw=="></script>
+    
+<script type="application/javascript">
+var doNotTrack = false;
+if (!doNotTrack) {
+	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+	ga('create', 'UA-192648932-1', 'auto');
+	
+	ga('send', 'pageview');
+}
+</script>
+
+
+
+    </body>
+</html>

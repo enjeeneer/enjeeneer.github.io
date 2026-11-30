@@ -9,7 +9,7 @@
 In this talk, I will introduce deterministic and probabilistic black-box function approximators, with applications for timeseries modelling. First, I introduce the multilayer perceptron (neural network), demonstrating how they can model arbitrarily complex functions, but highlighting their propensity to overfit the training data. Second, I introduce the Gaussian process (GP), a bayesian, probabilistic approach to function approximation. I visualise how GP&amp;rsquo;s quantify uncertainty, a robust trait in the context of control, but highlight their inability to scale to large datasets." />
 <meta name="keywords" content="Scott Jeen, machine learning, rl, black-box functions" />
 <meta name="robots" content="noodp" />
-<meta name="theme-color" content="#6B8E23" />
+<meta name="theme-color" content="#ffffff" />
 <link rel="canonical" href="https://enjeeneer.io/talks/2021-03-15-xchangeseminar/" />
 
 
@@ -43,16 +43,20 @@ if (!doNotTrack) {
 <link rel="stylesheet" href="https://enjeeneer.io/main.cbec4bded5981a9639be0a9253dbc5636fb308fba08c31a50670aee0a034a132.css">
 
 
+    
+        <link rel="stylesheet" type="text/css" href="https://enjeeneer.io/css/custom.css">
+    
+
 
 
     <link rel="apple-touch-icon" sizes="180x180" href="https://enjeeneer.io/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="https://enjeeneer.io/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="https://enjeeneer.io/favicon-16x16.png">
     <link rel="manifest" href="https://enjeeneer.io/site.webmanifest">
-    <link rel="mask-icon" href="https://enjeeneer.io/safari-pinned-tab.svg" color="#6B8E23">
+    <link rel="mask-icon" href="https://enjeeneer.io/safari-pinned-tab.svg" color="#282828">
     <link rel="shortcut icon" href="https://enjeeneer.io/favicon.ico">
-    <meta name="msapplication-TileColor" content="#6B8E23">
-    <meta name="theme-color" content="#6B8E23">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="theme-color" content="#ffffff">
 
 
 
@@ -92,6 +96,9 @@ In this talk, I will introduce deterministic and probabilistic black-box functio
 
 
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libertinus+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
 
 
 <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
@@ -117,25 +124,10 @@ if (!doNotTrack) {
 }
 </script>
     <span class="header__inner">
-        <a href="https://enjeeneer.io/" style="text-decoration: none;">
-    <div class="logo">
-        
-            <span class="logo__mark">></span>
-            <span class="logo__text">/enjeeneer/</span>
-            <span class="logo__cursor" style=
-                  "
-                   background-color:#6B8E23;
-                   animation-duration:1s;">
-            </span>
-        
-    </div>
-</a>
-
-
         <span class="header__right">
             
                 <nav class="menu">
-    <ul class="menu__inner"><li><a href="https://enjeeneer.io/about/">about</a></li><li><a href="https://enjeeneer.io/posts/">posts</a></li><li><a href="https://enjeeneer.io/projects/">projects</a></li><li><a href="https://scholar.google.com/citations?user=3HPX720AAAAJ&amp;hl=en&amp;oi=ao">scholar</a></li><li><a href="https://enjeeneer.io/talks/">talks</a></li>
+    <ul class="menu__inner"><li><a href="https://enjeeneer.io/">about</a></li><li><a href="https://enjeeneer.io/posts/">posts</a></li><li><a href="https://enjeeneer.io/projects/">projects</a></li><li><a href="https://scholar.google.com/citations?user=3HPX720AAAAJ&amp;hl=en&amp;oi=ao">scholar</a></li><li><a href="https://enjeeneer.io/talks/">talks</a></li>
     </ul>
 </nav>
 
@@ -147,12 +139,6 @@ if (!doNotTrack) {
                 </span>
             
 
-            <span class="theme-toggle unselectable"><svg class="theme-toggler" width="24" height="24" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M22 41C32.4934 41 41 32.4934 41 22C41 11.5066 32.4934 3 22
-  3C11.5066 3 3 11.5066 3 22C3 32.4934 11.5066 41 22 41ZM7 22C7
-  13.7157 13.7157 7 22 7V37C13.7157 37 7 30.2843 7 22Z"/>
-</svg>
-</span>
         </span>
     </span>
 </header>
@@ -161,16 +147,17 @@ if (!doNotTrack) {
             <div class="content">
                 
     <main class="post">
-
-        <div class="post-info">
-            
-            </p>
-        </div>
-
         <article>
-            <h2 class="post-title"><a href="https://enjeeneer.io/talks/2021-03-15-xchangeseminar/">Taking a peek inside black-box function approximators</a></h2>
-            <h3 class="loc"><a href="https://enjeeneer.io/talks/2021-03-15-xchangeseminar/">Xchange Seminar, Cambridge</a></h3>
-            <h3 class="time"><a href="https://enjeeneer.io/talks/2021-03-15-xchangeseminar/">15th March 2021, 1pm</a></h3>
+            <h1 class="post-title"><a href="https://enjeeneer.io/talks/2021-03-15-xchangeseminar/">Taking a peek inside black-box function approximators</a></h1>
+
+            
+            
+            
+            
+            
+                <p class="post-meta">Xchange Seminar, Cambridge<span class="sep">·</span>15th March 2021, 1pm</p>
+            
+            
 
             
 
@@ -392,24 +379,6 @@ $$</p>
 
             </div>
         </article>
-
-        <hr />
-
-        <div class="post-info">
-            
-    <p>
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-tag meta-icon"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7" y2="7"></line></svg>
-
-        <span class="tag"><a href="https://enjeeneer.io/tags/machine-learning/">machine learning</a></span>
-        <span class="tag"><a href="https://enjeeneer.io/tags/rl/">rl</a></span>
-        <span class="tag"><a href="https://enjeeneer.io/tags/black-box-functions/">black-box functions</a></span>
-        
-    </p>
-
-            
-			    <p><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-git-commit"><circle cx="12" cy="12" r="4"></circle><line x1="1.05" y1="12" x2="7" y2="12"></line><line x1="17.01" y1="12" x2="22.96" y2="12"></line></svg><a href="https://github.com/enjeeneer/enjeeneer.github.io/commit/f4b2b0cb3928e67788db715c89e0c1484d4c82f7" target="_blank" rel="noopener">f4b2b0c</a> @ 2022-02-25</p>
-  		</div>
-
     </main>
 
             </div>
@@ -422,7 +391,7 @@ $$</p>
 
 
 
-<script type="text/javascript" src="https://enjeeneer.io/bundle.min.a0f363fdf81cdc5cfacc447a79c33189eb000d090336cd04aac8ee256f423b3133b836c281944c19c75e38d0b0b449f01ce5807e37798b7ac94ac1db51983fc4.js" integrity="sha512-oPNj/fgc3Fz6zER6ecMxiesADQkDNs0EqsjuJW9COzEzuDbCgZRMGcdeONCwtEnwHOWAfjd5i3rJSsHbUZg/xA=="></script>
+<script type="text/javascript" src="https://enjeeneer.io/bundle.min.fa9e501ff3b82a88b63ca213bfa928109dc0705a2888c500a81855af3482779267d5a4a7975bd933200bdd3a04a958b8261a4d100d95581c13bcd3d17a9e05ab.js" integrity="sha512-&#43;p5QH/O4Koi2PKITv6koEJ3AcFooiMUAqBhVrzSCd5Jn1aSnl1vZMyAL3ToEqVi4JhpNEA2VWBwTvNPRep4Fqw=="></script>
     
 <script type="application/javascript">
 var doNotTrack = false;

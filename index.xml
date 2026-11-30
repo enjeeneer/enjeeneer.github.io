@@ -1,21 +1,40 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Scott Jeen</title>
+    <title>About on Scott Jeen</title>
     <link>https://enjeeneer.io/</link>
-    <description>Recent content on Scott Jeen</description>
+    <description>Recent content in About on Scott Jeen</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <copyright>&lt;a href=&#34;https://creativecommons.org/licenses/by-nc/4.0/&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;CC BY-NC 4.0&lt;/a&gt;</copyright>
-    <lastBuildDate>Thu, 19 Mar 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://enjeeneer.io/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Mon, 04 Jan 2021 17:15:23 +0000</lastBuildDate><atom:link href="https://enjeeneer.io/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Training a Scalable Forecasting Agent</title>
+      <link>https://enjeeneer.io/projects/training-a-scalable-forecasting-agent/</link>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://enjeeneer.io/projects/training-a-scalable-forecasting-agent/</guid>
+      <description>Pareto-optimal forecasting with a fine-tuned version of Inkling 2 Small. Mean log score against cost per forecast on 200 held-out numerical questions from Metaculus, Polymarket, Kalshi and Mantic’s platform, all asked after Inkling 2 Small’s knowledge cutoff (15 September 2026). From the Thinking Machines blog post.
+  Summary Prediction markets cover around 1,000 interesting global questions, but the set of forecasts that would be useful is orders of magnitude larger.</description>
+    </item>
+    
+    <item>
+      <title>Towards Superhuman Forecasting</title>
+      <link>https://enjeeneer.io/talks/2026-07-11-icml-forecasting/</link>
+      <pubDate>Sat, 11 Jul 2026 12:00:00 +0900</pubDate>
+      
+      <guid>https://enjeeneer.io/talks/2026-07-11-icml-forecasting/</guid>
+      <description>Invited talk at the AI forecasting workshop at ICML 2026. It covers the history of AI forecasting and the two engines that got models to human-level forecasting performance. It then explains why those engines may not get us to superhuman performance, and proposes two fixes: a new kind of forecasting tournament, and training forecasting models with reinforcement learning.
+[Watch the talk on the Mantic blog]</description>
+    </item>
+    
     <item>
       <title>Training LLMs to Predict World Events</title>
       <link>https://enjeeneer.io/projects/training-llms-to-predict-world-events/</link>
       <pubDate>Thu, 19 Mar 2026 00:00:00 +0000</pubDate>
       
       <guid>https://enjeeneer.io/projects/training-llms-to-predict-world-events/</guid>
-      <description>Thinking Machines Lab Scott Jeen, Matthew Aitchison &amp;amp; Mantic [Blog Post]
-  Summary The top AI forecasting systems are approaching superforecaster-level accuracy on geopolitics and current affairs, but to date have relied on off-the-shelf LLMs not explicitly trained for forecasting. This post shows that RL fine-tuning gpt-oss-120b on ~10,000 binary event questions lifts its forecasting score from below all frontier models to marginally above them. The fine-tuned model also learns predictions that are decorrelated from frontier LLMs, making it the second-most-important contributor to the optimal forecast ensemble after Grok 4.</description>
+      <description>Summary The top AI forecasting systems are approaching superforecaster-level accuracy on geopolitics and current affairs, but to date have relied on off-the-shelf LLMs not explicitly trained for forecasting. This post shows that RL fine-tuning gpt-oss-120b on ~10,000 binary event questions lifts its forecasting score from below all frontier models to marginally above them. The fine-tuned model also learns predictions that are decorrelated from frontier LLMs, making it the second-most-important contributor to the optimal forecast ensemble after Grok 4.</description>
     </item>
     
     <item>
@@ -24,10 +43,8 @@
       <pubDate>Thu, 12 Jun 2025 21:48:13 +0100</pubDate>
       
       <guid>https://enjeeneer.io/projects/bfms-with-memory/</guid>
-      <description>RL Conference 2025 Scott Jeen\(^{1}\), Tom Bewley, &amp;amp; Jonathan M. Cullen\(^{1}\) \(^{1}\) University of Cambridge
-[Paper] [Code]
-  Figure 1: BFMs with memory. In the case of FB, the forward model F and backward model B condition on the output of memory models that compress trajectories of observations and actions to estimate the underlying state. 
-Summary Behaviour foundation models (BFMs) can learn general policies that solve any unseen task in an environment under certain assumptions.</description>
+      <description>Figure 1: BFMs with memory. In the case of FB, the forward model F and backward model B condition on the output of memory models that compress trajectories of observations and actions to estimate the underlying state. 
+Summary Behaviour foundation models (BFMs) can learn general policies that solve any unseen task in an environment under certain assumptions. BFMs have so far assumed access to Markov states that provide all the information required to solve a task, but in most real problems this is an unrealistic assumption and the state is only partially observed.</description>
     </item>
     
     <item>
@@ -85,28 +102,6 @@ Solutions to most problems aren’t particularly useful. Solutions to a small nu
       
       <guid>https://enjeeneer.io/talks/2024-08-09-rlc-tafm/</guid>
       <description>[Click here for full-screen slideshow]</description>
-    </item>
-    
-    <item>
-      <title>The Problem Problem</title>
-      <link>https://enjeeneer.io/talks/2024-06-14-reffciency/</link>
-      <pubDate>Fri, 14 Jun 2024 09:34:36 +0100</pubDate>
-      
-      <guid>https://enjeeneer.io/talks/2024-06-14-reffciency/</guid>
-      <description>[Click here for slideshow]</description>
-    </item>
-    
-    <item>
-      <title>Zero-Shot Reinforcement Learning from Low Quality Data</title>
-      <link>https://enjeeneer.io/projects/zero-shot-rl/</link>
-      <pubDate>Tue, 26 Sep 2023 17:27:21 +0100</pubDate>
-      
-      <guid>https://enjeeneer.io/projects/zero-shot-rl/</guid>
-      <description>Scott Jeen\(^{1}\), Tom Bewley\(^{2}\), &amp;amp; Jonathan M. Cullen\(^{1}\) \(^{1}\) University of Cambridge
-\(^{2}\) University of Bristol
-[Paper] [Code] [Poster]
- Summary  Figure 1: Conservative zero-shot RL methods.
-Zero-shot reinforcement learning (RL) concerns itself with learning general policies that can solve any unseen task in an environment. Recently, methods leveraging successor features and successor measures have emerged as viable zero-shot RL candidates, returning near-optimal policies for many unseen tasks. However, to enable this, they have assumed access to unrealistically large and heterogeneous datasets of transitions for pre-training.</description>
     </item>
     
   </channel>

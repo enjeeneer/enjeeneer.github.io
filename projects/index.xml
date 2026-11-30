@@ -9,13 +9,22 @@
     <copyright>&lt;a href=&#34;https://creativecommons.org/licenses/by-nc/4.0/&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;CC BY-NC 4.0&lt;/a&gt;</copyright>
     <lastBuildDate>Mon, 04 Jan 2021 17:34:13 +0000</lastBuildDate><atom:link href="https://enjeeneer.io/projects/index.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Training a Scalable Forecasting Agent</title>
+      <link>https://enjeeneer.io/projects/training-a-scalable-forecasting-agent/</link>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://enjeeneer.io/projects/training-a-scalable-forecasting-agent/</guid>
+      <description>Pareto-optimal forecasting with a fine-tuned version of Inkling 2 Small. Mean log score against cost per forecast on 200 held-out numerical questions from Metaculus, Polymarket, Kalshi and Mantic’s platform, all asked after Inkling 2 Small’s knowledge cutoff (15 September 2026). From the Thinking Machines blog post.
+  Summary Prediction markets cover around 1,000 interesting global questions, but the set of forecasts that would be useful is orders of magnitude larger.</description>
+    </item>
+    
+    <item>
       <title>Training LLMs to Predict World Events</title>
       <link>https://enjeeneer.io/projects/training-llms-to-predict-world-events/</link>
       <pubDate>Thu, 19 Mar 2026 00:00:00 +0000</pubDate>
       
       <guid>https://enjeeneer.io/projects/training-llms-to-predict-world-events/</guid>
-      <description>Thinking Machines Lab Scott Jeen, Matthew Aitchison &amp;amp; Mantic [Blog Post]
-  Summary The top AI forecasting systems are approaching superforecaster-level accuracy on geopolitics and current affairs, but to date have relied on off-the-shelf LLMs not explicitly trained for forecasting. This post shows that RL fine-tuning gpt-oss-120b on ~10,000 binary event questions lifts its forecasting score from below all frontier models to marginally above them. The fine-tuned model also learns predictions that are decorrelated from frontier LLMs, making it the second-most-important contributor to the optimal forecast ensemble after Grok 4.</description>
+      <description>Summary The top AI forecasting systems are approaching superforecaster-level accuracy on geopolitics and current affairs, but to date have relied on off-the-shelf LLMs not explicitly trained for forecasting. This post shows that RL fine-tuning gpt-oss-120b on ~10,000 binary event questions lifts its forecasting score from below all frontier models to marginally above them. The fine-tuned model also learns predictions that are decorrelated from frontier LLMs, making it the second-most-important contributor to the optimal forecast ensemble after Grok 4.</description>
     </item>
     
     <item>
@@ -24,10 +33,8 @@
       <pubDate>Thu, 12 Jun 2025 21:48:13 +0100</pubDate>
       
       <guid>https://enjeeneer.io/projects/bfms-with-memory/</guid>
-      <description>RL Conference 2025 Scott Jeen\(^{1}\), Tom Bewley, &amp;amp; Jonathan M. Cullen\(^{1}\) \(^{1}\) University of Cambridge
-[Paper] [Code]
-  Figure 1: BFMs with memory. In the case of FB, the forward model F and backward model B condition on the output of memory models that compress trajectories of observations and actions to estimate the underlying state. 
-Summary Behaviour foundation models (BFMs) can learn general policies that solve any unseen task in an environment under certain assumptions.</description>
+      <description>Figure 1: BFMs with memory. In the case of FB, the forward model F and backward model B condition on the output of memory models that compress trajectories of observations and actions to estimate the underlying state. 
+Summary Behaviour foundation models (BFMs) can learn general policies that solve any unseen task in an environment under certain assumptions. BFMs have so far assumed access to Markov states that provide all the information required to solve a task, but in most real problems this is an unrealistic assumption and the state is only partially observed.</description>
     </item>
     
     <item>
@@ -36,11 +43,8 @@ Summary Behaviour foundation models (BFMs) can learn general policies that solve
       <pubDate>Tue, 26 Sep 2023 17:27:21 +0100</pubDate>
       
       <guid>https://enjeeneer.io/projects/zero-shot-rl/</guid>
-      <description>Scott Jeen\(^{1}\), Tom Bewley\(^{2}\), &amp;amp; Jonathan M. Cullen\(^{1}\) \(^{1}\) University of Cambridge
-\(^{2}\) University of Bristol
-[Paper] [Code] [Poster]
- Summary  Figure 1: Conservative zero-shot RL methods.
-Zero-shot reinforcement learning (RL) concerns itself with learning general policies that can solve any unseen task in an environment. Recently, methods leveraging successor features and successor measures have emerged as viable zero-shot RL candidates, returning near-optimal policies for many unseen tasks. However, to enable this, they have assumed access to unrealistically large and heterogeneous datasets of transitions for pre-training.</description>
+      <description>Summary  Figure 1: Conservative zero-shot RL methods.
+Zero-shot reinforcement learning (RL) concerns itself with learning general policies that can solve any unseen task in an environment. Recently, methods leveraging successor features and successor measures have emerged as viable zero-shot RL candidates, returning near-optimal policies for many unseen tasks. However, to enable this, they have assumed access to unrealistically large and heterogeneous datasets of transitions for pre-training. Most real datasets, like historical logs created by existing control systems, are smaller and less diverse than these current methods expect.</description>
     </item>
     
     <item>
@@ -50,11 +54,7 @@ Zero-shot reinforcement learning (RL) concerns itself with learning general poli
       
       <guid>https://enjeeneer.io/projects/pearl/</guid>
       <description>In Proceedings of the AAAI Conference on Artificial Intelligence (Vol. 37, No. 12, pp. 14259-14267)
-Scott R. Jeen\(^{1,3}\), Alessandro Abate\(^{2,3}\), Jonathan M. Cullen\(^{1}\) \(^{1}\) University of Cambridge
-\(^{2}\) University of Oxford
-\(^{3}\) Alan Turing Institute
-[Paper] [Code] [Talk] [Poster]
-   PEARL: Probabilistic Emission-Abating Reinforcement Learning  Presenting PEARL: Probabilistic Emission-Abating Reinforcement Learning, a deep RL algorithm that can find performant building control policies online, without pre-training&amp;ndash;the first time this has been shown to be possible.</description>
+   PEARL: Probabilistic Emission-Abating Reinforcement Learning  Presenting PEARL: Probabilistic Emission-Abating Reinforcement Learning, a deep RL algorithm that can find performant building control policies online, without pre-training&amp;ndash;the first time this has been shown to be possible. We show PEARL can reduce annual emissions by 31% when compared with a conventional controller whilst maintaining thermal comfort, and outperforms all RL baselines used for comparison.</description>
     </item>
     
   </channel>

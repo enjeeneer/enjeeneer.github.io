@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="author" content="Scott Jeen">
+<meta name="description" content="Pareto-optimal forecasting with a fine-tuned version of Inkling 2 Small. Mean log score against cost per forecast on 200 held-out numerical questions from Metaculus, Polymarket, Kalshi and Mantic’s platform, all asked after Inkling 2 Small’s knowledge cutoff (15 September 2026). From the Thinking Machines blog post.
+  Summary Prediction markets cover around 1,000 interesting global questions, but the set of forecasts that would be useful is orders of magnitude larger." />
+<meta name="keywords" content="Scott Jeen" />
+<meta name="robots" content="noodp" />
+<meta name="theme-color" content="#ffffff" />
+<link rel="canonical" href="https://enjeeneer.io/projects/training-a-scalable-forecasting-agent/" />
+
+
+<script type="application/javascript">
+var doNotTrack = false;
+if (!doNotTrack) {
+	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+	ga('create', 'UA-192648932-1', 'auto');
+	
+	ga('send', 'pageview');
+}
+</script>
+
+
+    <title>
+        
+            Training a Scalable Forecasting Agent :: Scott Jeen  — AI researcher
+        
+    </title>
+
+
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.5.0/css/flag-icon.min.css" rel="stylesheet"
+    type="text/css">
+
+
+
+<link rel="stylesheet" href="https://enjeeneer.io/main.cbec4bded5981a9639be0a9253dbc5636fb308fba08c31a50670aee0a034a132.css">
+
+
+    
+        <link rel="stylesheet" type="text/css" href="https://enjeeneer.io/css/custom.css">
+    
+
+
+
+    <link rel="apple-touch-icon" sizes="180x180" href="https://enjeeneer.io/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://enjeeneer.io/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://enjeeneer.io/favicon-16x16.png">
+    <link rel="manifest" href="https://enjeeneer.io/site.webmanifest">
+    <link rel="mask-icon" href="https://enjeeneer.io/safari-pinned-tab.svg" color="#282828">
+    <link rel="shortcut icon" href="https://enjeeneer.io/favicon.ico">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="theme-color" content="#ffffff">
+
+
+
+<meta itemprop="name" content="Training a Scalable Forecasting Agent">
+<meta itemprop="description" content="Pareto-optimal forecasting with a fine-tuned version of Inkling 2 Small. Mean log score against cost per forecast on 200 held-out numerical questions from Metaculus, Polymarket, Kalshi and Mantic’s platform, all asked after Inkling 2 Small’s knowledge cutoff (15 September 2026). From the Thinking Machines blog post.
+  Summary Prediction markets cover around 1,000 interesting global questions, but the set of forecasts that would be useful is orders of magnitude larger."><meta itemprop="datePublished" content="2026-11-24T00:00:00+00:00" />
+<meta itemprop="dateModified" content="2026-11-24T00:00:00+00:00" />
+<meta itemprop="wordCount" content="227"><meta itemprop="image" content="https://enjeeneer.io"/>
+<meta itemprop="keywords" content="" />
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:image" content="https://enjeeneer.io"/>
+
+<meta name="twitter:title" content="Training a Scalable Forecasting Agent"/>
+<meta name="twitter:description" content="Pareto-optimal forecasting with a fine-tuned version of Inkling 2 Small. Mean log score against cost per forecast on 200 held-out numerical questions from Metaculus, Polymarket, Kalshi and Mantic’s platform, all asked after Inkling 2 Small’s knowledge cutoff (15 September 2026). From the Thinking Machines blog post.
+  Summary Prediction markets cover around 1,000 interesting global questions, but the set of forecasts that would be useful is orders of magnitude larger."/>
+
+
+
+    <meta property="og:title" content="Training a Scalable Forecasting Agent" />
+<meta property="og:description" content="Pareto-optimal forecasting with a fine-tuned version of Inkling 2 Small. Mean log score against cost per forecast on 200 held-out numerical questions from Metaculus, Polymarket, Kalshi and Mantic’s platform, all asked after Inkling 2 Small’s knowledge cutoff (15 September 2026). From the Thinking Machines blog post.
+  Summary Prediction markets cover around 1,000 interesting global questions, but the set of forecasts that would be useful is orders of magnitude larger." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://enjeeneer.io/projects/training-a-scalable-forecasting-agent/" /><meta property="og:image" content="https://enjeeneer.io"/><meta property="article:section" content="projects" />
+<meta property="article:published_time" content="2026-11-24T00:00:00+00:00" />
+<meta property="article:modified_time" content="2026-11-24T00:00:00+00:00" />
+
+
+
+
+
+
+
+    <meta property="article:published_time" content="2026-11-24 00:00:00 &#43;0000 UTC" />
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libertinus+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.0.1/es5/tex-mml-chtml.js"></script>
+
+    
+    </head>
+
+    <body class="">
+        <div class="container">
+            <header class="header">
+    
+<script type="application/javascript">
+var doNotTrack = false;
+if (!doNotTrack) {
+	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+	ga('create', 'UA-192648932-1', 'auto');
+	
+	ga('send', 'pageview');
+}
+</script>
+    <span class="header__inner">
+        <span class="header__right">
+            
+                <nav class="menu">
+    <ul class="menu__inner"><li><a href="https://enjeeneer.io/">about</a></li><li><a href="https://enjeeneer.io/posts/">posts</a></li><li><a href="https://enjeeneer.io/projects/">projects</a></li><li><a href="https://scholar.google.com/citations?user=3HPX720AAAAJ&amp;hl=en&amp;oi=ao">scholar</a></li><li><a href="https://enjeeneer.io/talks/">talks</a></li>
+    </ul>
+</nav>
+
+                <span class="menu-trigger">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M0 0h24v24H0z" fill="none"/>
+                        <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+                    </svg>
+                </span>
+            
+
+        </span>
+    </span>
+</header>
+
+
+            <div class="content">
+                
+    <main class="post">
+        <article>
+            <h1 class="post-title"><a href="https://enjeeneer.io/projects/training-a-scalable-forecasting-agent/">Training a Scalable Forecasting Agent</a></h1>
+
+            
+            
+            
+            
+                <p class="post-authors">Scott Jeen, Hanshal Goyal &amp; Mantic</p>
+            
+            
+                <p class="post-meta">Thinking Machines Blog</p>
+            
+            
+                <p class="post-links">
+                    <a href="https://thinkingmachines.ai/news/training-a-scalable-forecasting-agent/">Blog post&nbsp;↗</a>
+                </p>
+            
+
+            
+
+            
+
+            <div class="post-content">
+                <figure><img src="https://enjeeneer.io/img/tm-forecasting-agent-pareto.svg"
+         alt="Pareto plot of mean log score against cost per forecast"/><figcaption>
+            <p>Pareto-optimal forecasting with a fine-tuned version of Inkling 2 Small. Mean log score against cost per forecast on 200 held-out numerical questions from Metaculus, Polymarket, Kalshi and Mantic’s platform, all asked after Inkling 2 Small’s knowledge cutoff (15 September 2026). From the Thinking Machines blog post.</p>
+        </figcaption>
+</figure>
+
+<h2 id="summary">Summary</h2>
+<p>Prediction markets cover around 1,000 interesting global questions, but the set of forecasts that would be useful is orders of magnitude larger. This post describes post-training Inkling 2 Small on Tinker into an agent that does both stages of forecasting, research and prediction, in a single agentic rollout. Each environment gives the agent a question and tools for point-in-time research, code execution and submitting a probability distribution. Getting there meant generating a much larger supply of high-quality questions than public platforms offer, building research tools fast enough to serve thousands of concurrent rollouts, and dealing with noisy rewards. The resulting agent is roughly as accurate as Fable 5.2 (medium) at about 15× lower cost per forecast. As a demonstration, it produced 100,000 forecasts for the S&amp;P 500 under 50 geopolitical and economic scenarios.</p>
+<hr>
+<p>Check out the <a href="https://thinkingmachines.ai/news/training-a-scalable-forecasting-agent/">full blog post</a> for more details. If you find this work informative, please
+consider citing:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">@article<span style="color:#f92672">{</span>mantic2026forecasting,
+  author <span style="color:#f92672">=</span> <span style="color:#f92672">{</span>Scott Jeen, Hanshal Goyal, and Mantic<span style="color:#f92672">}</span>,
+  title <span style="color:#f92672">=</span> <span style="color:#f92672">{</span>Training a Scalable Forecasting Agent<span style="color:#f92672">}</span>,
+  journal <span style="color:#f92672">=</span> <span style="color:#f92672">{</span>Thinking Machines Lab: News<span style="color:#f92672">}</span>,
+  year <span style="color:#f92672">=</span> <span style="color:#f92672">{</span>2026<span style="color:#f92672">}</span>,
+  note <span style="color:#f92672">=</span> <span style="color:#f92672">{</span>https://thinkingmachines.ai/news/training-a-scalable-forecasting-agent/<span style="color:#f92672">}</span>
+<span style="color:#f92672">}</span>
+</code></pre></div>
+            </div>
+        </article>
+    </main>
+
+            </div>
+
+            
+        </div>
+
+        
+
+
+
+
+<script type="text/javascript" src="https://enjeeneer.io/bundle.min.fa9e501ff3b82a88b63ca213bfa928109dc0705a2888c500a81855af3482779267d5a4a7975bd933200bdd3a04a958b8261a4d100d95581c13bcd3d17a9e05ab.js" integrity="sha512-&#43;p5QH/O4Koi2PKITv6koEJ3AcFooiMUAqBhVrzSCd5Jn1aSnl1vZMyAL3ToEqVi4JhpNEA2VWBwTvNPRep4Fqw=="></script>
+    
+<script type="application/javascript">
+var doNotTrack = false;
+if (!doNotTrack) {
+	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+	ga('create', 'UA-192648932-1', 'auto');
+	
+	ga('send', 'pageview');
+}
+</script>
+
+
+
+    </body>
+</html>
